@@ -1317,6 +1317,18 @@
       color: #1e3a8a;
     }
 
+    .hc-hearts-bar {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 8px 20px;
+      background: #fef2f2;
+      border-bottom: 1px solid #fecaca;
+      color: #991b1b;
+      flex-wrap: wrap;
+    }
+
     .mp-section {
       border: 1.5px solid var(--border);
       border-radius: 12px;
@@ -1661,8 +1673,9 @@
       </div>
     </header>
 
-    <div class="mp-banner" id="mp-banner"></div>
-    <section class="stage-body" id="stage-root"></section>
+        <div class="mp-banner" id="mp-banner"></div>
+        <div class="hc-hearts-bar" id="hc-hearts-bar"></div>
+        <section class="stage-body" id="stage-root"></section>
 
     <footer class="milo-bar">
       <div class="milo-avatar" id="milo-face" aria-hidden="true">🙂</div>
@@ -1804,10 +1817,10 @@
   </div>
 
   <script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
-  <script src="levels-extra.js?v=6"></script>
-  <script src="meta-juice.js?v=6"></script>
-  <script src="multiplayer-local.js?v=6"></script>
-  <script src="multiplayer-online.js?v=6"></script>
+  <script src="levels-extra.js?v=7"></script>
+  <script src="meta-juice.js?v=7"></script>
+  <script src="multiplayer-local.js?v=7"></script>
+  <script src="multiplayer-online.js?v=7"></script>
   <script>
     // =========================================================
     // Web Audio Synthesizer (Zero external assets required)
@@ -4194,7 +4207,7 @@
       $('hud-errors').textContent = '0';
       $('hud-iq').textContent = '105';
       $('hud-time').textContent = '0:00';
-      setMilo("Hardcore Mode engaged! No level skips. Good luck!", '💀');
+      setMilo("Hardcore Mode: 10 lives, zero skips. Lose all 10 hearts and it's Game Over!", '💀');
       renderStage();
     }
 
