@@ -1303,6 +1303,140 @@
       94% { transform: translate(-2px, 1px); text-shadow: 2px 0 #ef4444, -2px 0 #3b82f6; }
       96% { transform: translate(2px, -1px); text-shadow: -2px 0 #ef4444, 2px 0 #22c55e; }
     }
+
+    /* Local Multiplayer Banner, Modal & Split-Screen 1v1 */
+    .mp-banner {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 8px 20px;
+      background: #eff6ff;
+      border-bottom: 1px solid #bfdbfe;
+      font-size: 12.5px;
+      color: #1e3a8a;
+    }
+
+    .mp-section {
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      margin-top: 12px;
+      background: #f8fafc;
+    }
+
+    .mp-row {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin: 10px 0;
+    }
+
+    .split-overlay {
+      position: fixed;
+      inset: 0;
+      background: #0f172a;
+      z-index: 1300;
+      display: none;
+      flex-direction: column;
+      padding: 18px;
+      color: #fff;
+    }
+    .split-overlay.open { display: flex; }
+
+    .sp-topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+
+    .sp-grid {
+      flex: 1;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      min-height: 0;
+    }
+
+    .sp-side {
+      background: #ffffff;
+      color: var(--text);
+      border-radius: 16px;
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+      border: 3px solid #3b82f6;
+    }
+    .sp-side.p2 { border-color: #ec4899; }
+
+    .sp-head {
+      position: absolute;
+      top: 14px;
+      left: 16px;
+      right: 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: 800;
+      font-size: 15px;
+    }
+
+    .sp-key {
+      font-size: 11px;
+      font-weight: 800;
+      background: #f1f5f9;
+      border: 1px solid #cbd5e1;
+      padding: 3px 8px;
+      border-radius: 6px;
+      color: var(--muted);
+    }
+
+    .sp-light {
+      font-size: 14px;
+      font-weight: 900;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: #dcfce7;
+      color: #166534;
+    }
+    .sp-light.warn { background: #fef08a; color: #854d0e; }
+    .sp-light.red { background: #dc2626; color: #fff; }
+
+    .sp-msg {
+      text-align: center;
+      font-size: 22px;
+      font-weight: 900;
+    }
+    .sp-sub {
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--muted);
+      margin-top: 6px;
+    }
+
+    .sp-garbage {
+      position: absolute;
+      inset: 52px 16px 16px;
+      background: rgba(220, 38, 38, 0.94);
+      color: #fff;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      font-weight: 900;
+      text-align: center;
+      padding: 12px;
+      z-index: 25;
+      pointer-events: none;
+    }
   </style>
 </head>
 <body>
@@ -1316,6 +1450,7 @@
       <div class="pill">Split: <strong id="hud-split">0.0s</strong></div>
     </div>
     <div class="hud-group">
+      <button class="pill mute-btn" id="mp-btn" type="button" title="Local Multiplayer Modes">👥 Multiplayer</button>
       <button class="pill mute-btn" id="hardcore-btn" type="button" title="No level skips! Official speedrun mode">💀 Hardcore: OFF</button>
       <button class="pill mute-btn" id="badges-btn" type="button">🏆 Badges: 0/10</button>
       <select class="level-select" id="level-select" title="Jump to any stage (1–50)"></select>
@@ -1334,6 +1469,7 @@
       </div>
     </header>
 
+    <div class="mp-banner" id="mp-banner"></div>
     <section class="stage-body" id="stage-root"></section>
 
     <footer class="milo-bar">
@@ -1365,8 +1501,64 @@
     </div>
   </div>
 
+  <div class="badges-modal" id="mp-modal">
+    <div class="badges-panel">
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <h2 style="margin:0; font-size:19px;">👥 Local Multiplayer</h2>
+        <button class="btn btn-secondary" id="mp-close" style="padding:6px 12px; font-size:12px;">Close</button>
+      </div>
+
+      <div class="mp-section">
+        <div style="font-weight:800; font-size:15px;">🏁 Pass-and-Play Hot-Seat Gauntlet (2–4 Players)</div>
+        <div style="font-size:12px; color:var(--muted); margin-top:2px;">Everyone plays the exact same seeded stages. +3s penalty per User Error!</div>
+        <div class="mp-row">
+          <select class="level-select" id="hs-pcount" style="border-radius:8px; padding:7px;">
+            <option value="2">2 Players</option>
+            <option value="3">3 Players</option>
+            <option value="4">4 Players</option>
+          </select>
+          <select class="level-select" id="hs-stages" style="border-radius:8px; padding:7px;">
+            <option value="5">5 Stages (Quick)</option>
+            <option value="10">10 Stages (Standard)</option>
+            <option value="15">15 Stages (Marathon)</option>
+          </select>
+        </div>
+        <select class="level-select" id="hs-pool" style="width:100%; border-radius:8px; padding:7px; margin-bottom:8px;">
+          <option value="mix">Random Mix (All 49 Stages)</option>
+          <option value="classic">Warm-Up & Classic (Stages 1–14)</option>
+          <option value="nightmare">Unhinged & Nightmare Only (Stages 30–49)</option>
+        </select>
+        <div class="mp-row" id="hs-names"></div>
+        <button class="btn btn-primary" id="hs-start-btn" style="width:100%; margin-top:4px;">Start Hot-Seat Gauntlet →</button>
+      </div>
+
+      <div class="mp-section">
+        <div style="font-weight:800; font-size:15px;">⚔️ Simultaneous Split-Screen 1v1 (Keyboard Duel)</div>
+        <div style="font-size:12px; color:var(--muted); margin-top:2px;">Best of 5 simultaneous cursed mini-games! P1 uses <strong>WASD + Space</strong>, P2 uses <strong>Arrows + Enter</strong>.</div>
+        <div class="mp-row">
+          <input type="text" class="pw-input" id="sp-n1" value="Player 1" style="margin:0; padding:8px 10px; font-size:13px;" />
+          <input type="text" class="pw-input" id="sp-n2" value="Player 2" style="margin:0; padding:8px 10px; font-size:13px;" />
+        </div>
+        <button class="btn btn-success" id="sp-start-btn" style="width:100%; margin-top:4px;">Start Split-Screen 1v1 ⚔️</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="split-overlay" id="split-overlay">
+    <div class="sp-topbar">
+      <div style="font-size:18px; font-weight:900;" id="sp-title">Split-Screen 1v1</div>
+      <div style="font-size:16px; font-weight:800; background:#1e293b; padding:6px 14px; border-radius:999px;" id="sp-score">P1 0 — 0 P2</div>
+      <button class="btn btn-secondary" id="sp-exit" style="padding:7px 14px; font-size:12.5px;">Exit Match</button>
+    </div>
+    <div class="sp-grid">
+      <div class="sp-side" id="sp-p1"></div>
+      <div class="sp-side p2" id="sp-p2"></div>
+    </div>
+  </div>
+
   <script src="levels-extra.js"></script>
   <script src="meta-juice.js"></script>
+  <script src="multiplayer-local.js"></script>
   <script>
     // =========================================================
     // Web Audio Synthesizer (Zero external assets required)
@@ -1505,6 +1697,9 @@
       setMilo: (...a) => setMilo(...a),
       recordError: (...a) => recordError(...a),
       nextStage: (...a) => nextStage(...a),
+      jumpToStage: (...a) => jumpToStage(...a),
+      clearCurrentStage: () => { if (state.cleanup) { state.cleanup(); state.cleanup = null; } },
+      launchConfetti: () => launchConfetti(),
       setCleanup: (fn) => { state.cleanup = fn; }
     };
 
@@ -1531,6 +1726,7 @@
 
       if (msg) setMilo(msg, face);
       if (window.MetaJuice) window.MetaJuice.onError(state.errors);
+      if (window.LocalMP) window.LocalMP.onHotSeatError();
     }
 
     function formatTime(ms) {
@@ -1586,6 +1782,9 @@
         state.cleanup = null;
       }
       AudioFX.ding();
+      if (window.LocalMP && window.LocalMP.onHotSeatStageCleared()) {
+        return;
+      }
       state.stage += 1;
       if (praiseMsg) setMilo(praiseMsg, face);
       renderStage();
@@ -3743,6 +3942,7 @@
 
     // Boot
     if (window.MetaJuice) window.MetaJuice.init(resetFullRun);
+    if (window.LocalMP) window.LocalMP.init();
     renderStage();
   </script>
 </body>
