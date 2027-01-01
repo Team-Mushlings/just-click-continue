@@ -1,0 +1,3737 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Just Click Continue. — Onboarding Experience™</title>
+  <style>
+    :root {
+      --bg: #f3f5f9;
+      --surface: #ffffff;
+      --surface-2: #f8fafc;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --muted: #64748b;
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --danger: #dc2626;
+      --danger-soft: #fef2f2;
+      --success: #16a34a;
+      --success-soft: #f0fdf4;
+      --warning: #d97706;
+      --shadow: 0 20px 50px -15px rgba(15, 23, 42, 0.14), 0 4px 12px rgba(15, 23, 42, 0.06);
+      --radius: 16px;
+    }
+
+    * { box-sizing: border-box; user-select: none; }
+    input, textarea { user-select: text; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+      background:
+        radial-gradient(circle at 15% 15%, #e0e7ff 0%, transparent 40%),
+        radial-gradient(circle at 85% 85%, #fce7f3 0%, transparent 40%),
+        var(--bg);
+      color: var(--text);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      overflow-x: hidden;
+    }
+
+    /* Top HUD Bar */
+    .hud {
+      width: 100%;
+      max-width: 680px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+
+    .hud-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .pill {
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(8px);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--muted);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+    }
+
+    .pill strong { color: var(--text); font-variant-numeric: tabular-nums; }
+    .pill.danger strong { color: var(--danger); }
+
+    .mute-btn {
+      cursor: pointer;
+      transition: transform 0.15s ease, background 0.15s ease;
+    }
+    .mute-btn:hover { background: #fff; transform: translateY(-1px); }
+
+    /* Main Card */
+    .card {
+      width: 100%;
+      max-width: 680px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      position: relative;
+      transition: transform 0.15s ease;
+    }
+
+    .card.shake {
+      animation: shake 0.36s cubic-bezier(.36,.07,.19,.97) both;
+    }
+
+    @keyframes shake {
+      10%, 90% { transform: translate3d(-2px, 0, 0); }
+      20%, 80% { transform: translate3d(4px, 0, 0); }
+      30%, 50%, 70% { transform: translate3d(-6px, 0, 0); }
+      40%, 60% { transform: translate3d(6px, 0, 0); }
+    }
+
+    /* Fake Progress Header */
+    .card-header {
+      padding: 16px 24px 14px;
+      border-bottom: 1px solid var(--border);
+      background: var(--surface-2);
+    }
+
+    .progress-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--text);
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    .brand-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--primary);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.18);
+    }
+
+    .progress-track {
+      height: 8px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 14%;
+      background: linear-gradient(90deg, #3b82f6, #2563eb);
+      border-radius: 999px;
+      transition: width 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* Stage Body */
+    .stage-body {
+      padding: 28px 28px 24px;
+      min-height: 360px;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .stage-title {
+      margin: 0 0 8px;
+      font-size: 24px;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      line-height: 1.25;
+    }
+
+    .stage-sub {
+      margin: 0 0 20px;
+      color: var(--muted);
+      font-size: 14.5px;
+      line-height: 1.5;
+    }
+
+    /* Milo Assistant Bar */
+    .milo-bar {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 14px 20px;
+      background: #f8fafc;
+      border-top: 1px solid var(--border);
+    }
+
+    .milo-avatar {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: #eff6ff;
+      border: 2px solid #bfdbfe;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      font-size: 22px;
+      transition: transform 0.2s ease;
+    }
+
+    .milo-avatar.pop {
+      animation: pop 0.28s ease;
+    }
+
+    @keyframes pop {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.22) rotate(-6deg); }
+      100% { transform: scale(1); }
+    }
+
+    .milo-content {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .milo-name {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--primary);
+      margin-bottom: 2px;
+    }
+
+    .milo-text {
+      font-size: 13.5px;
+      color: var(--text);
+      line-height: 1.4;
+    }
+
+    .hint-btn {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 7px 11px;
+      border-radius: 8px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.15s ease;
+    }
+    .hint-btn:hover {
+      background: #fff;
+      color: var(--text);
+      border-color: #cbd5e1;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-family: inherit;
+      font-size: 14.5px;
+      font-weight: 700;
+      padding: 11px 22px;
+      border-radius: 10px;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: transform 0.12s ease, background 0.15s ease, box-shadow 0.15s ease, opacity 0.15s ease;
+    }
+
+    .btn:active { transform: scale(0.97); }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.25);
+    }
+    .btn-primary:hover { background: var(--primary-hover); }
+
+    .btn-secondary {
+      background: #fff;
+      color: var(--text);
+      border-color: var(--border);
+    }
+    .btn-secondary:hover { background: #f8fafc; }
+
+    .btn-success {
+      background: var(--success);
+      color: #fff;
+      box-shadow: 0 4px 12px rgba(22, 163, 74, 0.25);
+    }
+    .btn-success:hover { background: #15803d; }
+
+    .btn-danger {
+      background: var(--danger);
+      color: #fff;
+      box-shadow: 0 4px 12px rgba(220, 38, 38, 0.25);
+    }
+    .btn-danger:hover { background: #b91c1c; }
+
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    /* Stage 1 Arena */
+    .arena {
+      position: relative;
+      height: 210px;
+      border: 1.5px dashed #cbd5e1;
+      border-radius: 12px;
+      background: #f8fafc;
+      overflow: hidden;
+    }
+
+    .secret-word {
+      cursor: pointer;
+      border-radius: 4px;
+      transition: color 0.15s ease;
+    }
+    .secret-word:hover { color: var(--primary); }
+
+    /* Stage 2 TOS */
+    .tos-box {
+      height: 150px;
+      overflow-y: auto;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px 16px;
+      background: #f8fafc;
+      font-size: 12.5px;
+      line-height: 1.65;
+      color: #475569;
+      margin-bottom: 16px;
+    }
+
+    .tos-box p { margin: 0 0 10px; }
+
+    .tos-check-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 12px;
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      border-radius: 8px;
+      margin-top: 12px;
+      font-weight: 600;
+      color: var(--text);
+      cursor: pointer;
+    }
+
+    .btn-row {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      justify-content: flex-end;
+      flex-wrap: wrap;
+    }
+
+    /* Stage 3 Volume */
+    .vol-display {
+      text-align: center;
+      margin: 16px 0 22px;
+    }
+
+    .vol-num {
+      font-size: 56px;
+      font-weight: 900;
+      letter-spacing: -0.04em;
+      font-variant-numeric: tabular-nums;
+      display: inline-block;
+      cursor: pointer;
+      padding: 2px 12px;
+      border-radius: 12px;
+      transition: background 0.15s ease;
+    }
+    .vol-num:hover { background: #f1f5f9; }
+
+    .vol-input {
+      font-size: 48px;
+      font-weight: 900;
+      width: 130px;
+      text-align: center;
+      border: 2px solid var(--primary);
+      border-radius: 12px;
+      outline: none;
+      font-family: inherit;
+    }
+
+    .slider-wrap {
+      padding: 14px 10px;
+      transition: transform 0.25s ease;
+    }
+
+    input[type="range"].cursed-slider {
+      width: 100%;
+      height: 10px;
+      accent-color: var(--primary);
+      cursor: grab;
+    }
+
+    /* Stage 4 Reflex */
+    .verify-box {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+      background: #f8fafc;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 16px;
+      min-height: 200px;
+      justify-content: center;
+      position: relative;
+    }
+
+    .captcha-row {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      background: #fff;
+      border: 1px solid #cbd5e1;
+      padding: 16px 22px;
+      border-radius: 10px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+      cursor: pointer;
+    }
+
+    .fake-checkbox {
+      width: 26px;
+      height: 26px;
+      border: 2px solid #94a3b8;
+      border-radius: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      color: var(--success);
+    }
+
+    .reflex-btn {
+      min-width: 220px;
+      padding: 18px 28px;
+      font-size: 18px;
+      transition: transform 0.2s ease, background 0.08s ease;
+    }
+
+    /* Stage 5 Password */
+    .pw-input {
+      width: 100%;
+      padding: 13px 16px;
+      font-size: 16px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      border: 2px solid var(--border);
+      border-radius: 10px;
+      outline: none;
+      margin-bottom: 14px;
+      transition: border-color 0.15s ease;
+    }
+    .pw-input:focus { border-color: var(--primary); }
+
+    .rules-list {
+      list-style: none;
+      padding: 0;
+      margin: 0 0 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .rule-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 9px 12px;
+      border-radius: 8px;
+      font-size: 13.5px;
+      font-weight: 600;
+      background: var(--danger-soft);
+      color: #991b1b;
+      border: 1px solid #fecaca;
+      transition: all 0.2s ease;
+    }
+
+    .rule-item.pass {
+      background: var(--success-soft);
+      color: #166534;
+      border-color: #bbf7d0;
+    }
+
+    /* Stage 6 Stuck 99% */
+    .stuck-bar-outer {
+      position: relative;
+      height: 36px;
+      background: #e2e8f0;
+      border-radius: 10px;
+      overflow: visible;
+      margin: 26px 0 14px;
+      padding: 4px;
+    }
+
+    .stuck-bar-inner {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #3b82f6, #2563eb);
+      border-radius: 7px;
+      position: relative;
+      transition: width 0.08s linear;
+    }
+
+    .stuck-handle {
+      position: absolute;
+      right: -8px;
+      top: -5px;
+      bottom: -5px;
+      width: 22px;
+      border-radius: 6px;
+      cursor: grab;
+      background: transparent;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .stuck-handle:hover {
+      background: rgba(37, 99, 235, 0.2);
+      border: 1.5px solid var(--primary);
+    }
+    .stuck-handle:active { cursor: grabbing; }
+
+    /* Stage 7 Popups */
+    .popup-arena {
+      position: relative;
+      height: 250px;
+      border-radius: 12px;
+      background: #f1f5f9;
+      border: 1px solid var(--border);
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .fake-popup {
+      position: absolute;
+      width: 245px;
+      background: #fff;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 10px;
+      box-shadow: 0 12px 28px rgba(15, 23, 42, 0.18);
+      overflow: hidden;
+      z-index: 10;
+    }
+
+    .popup-bar {
+      background: #1e293b;
+      color: #fff;
+      padding: 7px 10px;
+      font-size: 12px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      cursor: grab;
+    }
+    .popup-bar:active { cursor: grabbing; }
+
+    .popup-x {
+      background: #ef4444;
+      color: #fff;
+      border: none;
+      width: 20px;
+      height: 20px;
+      border-radius: 5px;
+      font-weight: 800;
+      font-size: 11px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .popup-content {
+      padding: 12px;
+      font-size: 12.5px;
+      color: #334155;
+      line-height: 1.4;
+    }
+
+    /* Stage 8 Year Picker */
+    .year-box {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 18px;
+      padding: 16px 0;
+    }
+
+    .year-value {
+      font-size: 64px;
+      font-weight: 900;
+      letter-spacing: -0.04em;
+      font-variant-numeric: tabular-nums;
+      color: var(--text);
+      line-height: 1;
+    }
+
+    .year-controls {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    /* Stage 9 Don't Touch */
+    .zen-box {
+      position: relative;
+      min-height: 215px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #f0f9ff, #ecfdf5);
+      border: 1px solid #bae6fd;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 20px;
+      overflow: hidden;
+    }
+
+    .zen-timer {
+      font-size: 62px;
+      font-weight: 900;
+      font-variant-numeric: tabular-nums;
+      color: #0369a1;
+      line-height: 1;
+    }
+
+    .bait-banner {
+      position: absolute;
+      top: 12px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #dc2626;
+      color: #fff;
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-size: 12.5px;
+      font-weight: 700;
+      box-shadow: 0 8px 20px rgba(220, 38, 38, 0.35);
+      animation: pulse 0.7s infinite alternate;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+
+    @keyframes pulse {
+      from { transform: translateX(-50%) scale(1); }
+      to { transform: translateX(-50%) scale(1.05); }
+    }
+
+    .gold-bait {
+      background: linear-gradient(135deg, #f59e0b, #eab308);
+      color: #fff;
+      border: none;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-weight: 800;
+      font-size: 13.5px;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(245, 158, 11, 0.4);
+      margin-top: 6px;
+    }
+
+    /* Stage 10: 5-Star Rating */
+    .star-row {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      margin: 22px 0;
+    }
+
+    .star-btn {
+      font-size: 46px;
+      background: none;
+      border: none;
+      cursor: pointer;
+      color: #cbd5e1;
+      transition: transform 0.15s ease, color 0.15s ease, opacity 0.25s ease;
+      padding: 0 4px;
+      line-height: 1;
+    }
+    .star-btn:hover { transform: scale(1.16); }
+    .star-btn.lit { color: #f59e0b; text-shadow: 0 4px 12px rgba(245, 158, 11, 0.35); }
+    .star-btn.broken {
+      transform: translateY(44px) rotate(38deg);
+      opacity: 0.22;
+      cursor: not-allowed;
+    }
+
+    .stolen-star {
+      display: inline-block;
+      color: #f59e0b;
+      cursor: pointer;
+      font-weight: 900;
+      transition: transform 0.15s ease;
+    }
+    .stolen-star:hover { transform: scale(1.35) rotate(12deg); }
+
+    /* Stage 11: Useless Machine Toggles */
+    .toggle-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin: 8px 0 14px;
+    }
+
+    .toggle-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 11px 14px;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-size: 13.5px;
+      font-weight: 600;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .switch {
+      width: 48px;
+      height: 26px;
+      border-radius: 999px;
+      background: #cbd5e1;
+      border: none;
+      position: relative;
+      cursor: pointer;
+      transition: background 0.18s ease;
+      flex-shrink: 0;
+    }
+    .switch::after {
+      content: '';
+      position: absolute;
+      top: 3px;
+      left: 3px;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: #fff;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.2);
+      transition: transform 0.18s ease;
+    }
+    .switch.on { background: var(--success); }
+    .switch.on::after { transform: translateX(22px); }
+
+    .hand-poke {
+      position: absolute;
+      right: 68px;
+      font-size: 20px;
+      opacity: 0;
+      transform: translateX(18px);
+      transition: all 0.2s ease;
+      pointer-events: none;
+    }
+    .hand-poke.show {
+      opacity: 1;
+      transform: translateX(0);
+    }
+
+    /* Stage 12: Autocorrect From Hell */
+    .target-phrase {
+      display: inline-block;
+      background: #eff6ff;
+      color: var(--primary);
+      border: 1px solid #bfdbfe;
+      padding: 2px 9px;
+      border-radius: 6px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-weight: 800;
+    }
+
+    .autocorrect-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 6px;
+      flex-wrap: wrap;
+    }
+
+    .ac-toggle {
+      font-size: 12px;
+      color: var(--muted);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+    }
+
+    /* Stage 13: Fake Download Buttons */
+    .dl-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .dl-fake {
+      position: relative;
+      border: none;
+      border-radius: 10px;
+      padding: 14px 12px;
+      font-family: inherit;
+      font-weight: 800;
+      font-size: 13.5px;
+      color: #fff;
+      cursor: pointer;
+      transition: transform 0.12s ease;
+      text-align: center;
+    }
+    .dl-fake:hover { transform: translateY(-2px); }
+
+    .ad-badge {
+      position: absolute;
+      top: 4px;
+      right: 6px;
+      font-size: 9px;
+      background: rgba(0,0,0,0.35);
+      padding: 1px 4px;
+      border-radius: 3px;
+      letter-spacing: 0.04em;
+    }
+
+    .dl-real-wrap {
+      text-align: center;
+      margin-top: 4px;
+    }
+
+    .dl-real {
+      background: none;
+      border: none;
+      color: #94a3b8;
+      font-size: 11.5px;
+      text-decoration: underline;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .dl-real:hover { color: var(--text); }
+
+    /* Stage 14: Math Gaslight */
+    .math-eq {
+      text-align: center;
+      font-size: 42px;
+      font-weight: 900;
+      letter-spacing: -0.03em;
+      margin: 14px 0 20px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .math-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+
+    .tier-badge {
+      font-size: 10.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: #e0f2fe;
+      color: #0369a1;
+      margin-left: 4px;
+    }
+    .tier-badge.t-annoying { background: #fef3c7; color: #b45309; }
+    .tier-badge.t-psych { background: #fce7f3; color: #be185d; }
+    .tier-badge.t-unhinged { background: #fee2e2; color: #b91c1c; }
+    .tier-badge.t-nightmare { background: #450a0a; color: #fca5a5; }
+    .tier-badge.t-boss { background: #1e1b4b; color: #fde047; }
+
+    .level-select {
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text);
+      background: rgba(255,255,255,0.92);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 5px 10px;
+      cursor: pointer;
+      outline: none;
+    }
+
+    /* Stage 15: Stroop Speed Trap */
+    .stroop-timer-track {
+      height: 6px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 14px;
+    }
+    .stroop-timer-fill {
+      height: 100%;
+      width: 100%;
+      background: linear-gradient(90deg, #ef4444, #f59e0b, #22c55e);
+      transition: width 0.06s linear;
+    }
+    .stroop-prompt {
+      text-align: center;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+    .stroop-word {
+      text-align: center;
+      font-size: 52px;
+      font-weight: 900;
+      letter-spacing: 0.04em;
+      margin: 4px 0 18px;
+      line-height: 1.1;
+    }
+
+    /* Stage 16: Invisible Maze */
+    .maze-wrap {
+      position: relative;
+      width: 100%;
+      height: 240px;
+      border-radius: 12px;
+      background: #0f172a;
+      overflow: hidden;
+      border: 2px solid #334155;
+      touch-action: none;
+    }
+    .maze-wall {
+      position: absolute;
+      background: #ef4444;
+      border-radius: 4px;
+      transition: opacity 0.35s ease, background 0.15s ease;
+    }
+    .maze-wrap.stealth .maze-wall {
+      opacity: 0.09;
+    }
+    .maze-wrap.flash .maze-wall {
+      opacity: 1 !important;
+      background: #ff2e2e !important;
+    }
+    .maze-zone {
+      position: absolute;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      font-weight: 900;
+      border-radius: 8px;
+      color: #fff;
+      cursor: pointer;
+    }
+    .maze-decoy {
+      position: absolute;
+      font-size: 11px;
+      font-weight: 800;
+      color: #fde047;
+      opacity: 0.85;
+      pointer-events: none;
+    }
+
+    /* Stage 17: Spinning Code Lock */
+    .spin-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin: 18px 0 10px;
+    }
+    .spin-col {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      background: #f8fafc;
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 8px;
+    }
+    .spin-col.locked {
+      background: var(--success-soft);
+      border-color: #86efac;
+    }
+    .spin-digit {
+      font-size: 44px;
+      font-weight: 900;
+      font-variant-numeric: tabular-nums;
+      line-height: 1;
+    }
+
+    /* Stage 18: Inverted Mouse */
+    .mirror-arena {
+      position: relative;
+      height: 240px;
+      border-radius: 12px;
+      background: radial-gradient(circle at center, #1e293b, #0f172a);
+      border: 2px solid #334155;
+      overflow: hidden;
+      cursor: none;
+    }
+    .mirror-arena * { cursor: none !important; }
+    .fake-cursor {
+      position: absolute;
+      width: 22px;
+      height: 22px;
+      pointer-events: none;
+      z-index: 30;
+      transform: translate(-3px, -3px);
+      font-size: 20px;
+      line-height: 1;
+      filter: drop-shadow(0 2px 4px rgba(0,0,0,0.6));
+    }
+    .mirror-target {
+      position: absolute;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 35%, #4ade80, #16a34a);
+      border: 3px solid #bbf7d0;
+      box-shadow: 0 0 18px rgba(34, 197, 94, 0.55);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-weight: 900;
+      font-size: 13px;
+      pointer-events: none;
+    }
+
+    /* Stage 19: Boss Gauntlet */
+    .boss-arena {
+      position: relative;
+      min-height: 225px;
+      border-radius: 12px;
+      border: 2px solid var(--border);
+      background: #f8fafc;
+      padding: 16px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+    .boss-arena.warn { background: #fefce8; border-color: #eab308; }
+    .boss-arena.red { background: #fef2f2; border-color: #dc2626; }
+    .boss-light {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      font-weight: 800;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: #dcfce7;
+      color: #166534;
+    }
+    .boss-arena.warn .boss-light { background: #fef08a; color: #854d0e; }
+    .boss-arena.red .boss-light { background: #dc2626; color: #fff; }
+    .boss-popup {
+      position: absolute;
+      inset: 48px 24px 16px;
+      background: #fff;
+      border: 2px solid #cbd5e1;
+      border-radius: 12px;
+      box-shadow: 0 16px 32px rgba(15, 23, 42, 0.25);
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      z-index: 20;
+    }
+
+    /* Stage 20 BSOD */
+    .bsod {
+      background: #0b4fd6;
+      color: #fff;
+      border-radius: 12px;
+      padding: 22px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      min-height: 250px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .bsod-face { font-size: 42px; margin-bottom: 8px; }
+    .bsod-trace {
+      background: rgba(0, 0, 0, 0.22);
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-size: 11.5px;
+      line-height: 1.6;
+      margin: 12px 0;
+      color: #dbeafe;
+    }
+    .bsod-secret {
+      color: #fde047;
+      text-decoration: underline;
+      cursor: pointer;
+      font-weight: 700;
+    }
+    .bsod-secret:hover { color: #fff; }
+
+    /* Victory Report Card */
+    .report-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin: 16px 0 22px;
+    }
+
+    .stat-card {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      text-align: center;
+    }
+
+    .stat-label {
+      font-size: 11.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--muted);
+      letter-spacing: 0.05em;
+    }
+
+    .stat-val {
+      font-size: 26px;
+      font-weight: 900;
+      margin-top: 4px;
+      color: var(--text);
+    }
+
+    #confetti-canvas {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 999;
+    }
+
+    .footer-note {
+      margin-top: 14px;
+      font-size: 12px;
+      color: var(--muted);
+      text-align: center;
+    }
+
+    /* Hardcore, Badges, Achievement Toast & Personal Best */
+    .hc-active {
+      background: #dc2626 !important;
+      color: #fff !important;
+      border-color: #991b1b !important;
+    }
+
+    .pb-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      border-radius: 10px;
+      padding: 10px 14px;
+      font-size: 12.5px;
+      margin-bottom: 18px;
+      color: #1e3a8a;
+    }
+
+    .ach-toast {
+      position: fixed;
+      bottom: 22px;
+      right: 22px;
+      background: #0f172a;
+      color: #fff;
+      border: 1px solid #334155;
+      border-radius: 12px;
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      box-shadow: 0 16px 36px rgba(0,0,0,0.3);
+      transform: translateY(120px);
+      opacity: 0;
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.3s ease;
+      z-index: 1200;
+      pointer-events: none;
+    }
+    .ach-toast.show { transform: translateY(0); opacity: 1; }
+
+    .badges-modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.58);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 1100;
+    }
+    .badges-modal.open { display: flex; }
+
+    .badges-panel {
+      background: #fff;
+      color: var(--text);
+      border-radius: 16px;
+      width: 100%;
+      max-width: 520px;
+      max-height: 80vh;
+      overflow-y: auto;
+      padding: 20px 22px;
+      box-shadow: 0 24px 60px rgba(0,0,0,0.3);
+    }
+
+    .badges-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .badge-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #f8fafc;
+      opacity: 0.55;
+    }
+    .badge-item.unlocked {
+      opacity: 1;
+      background: #fefce8;
+      border-color: #fde047;
+    }
+    .badge-icon { font-size: 24px; flex-shrink: 0; }
+    .badge-title { font-size: 12.5px; font-weight: 800; }
+    .badge-desc { font-size: 11px; color: var(--muted); line-height: 1.3; }
+
+    /* Dynamic Cursed Themes (Progressive Escalation!) */
+    body { transition: background 0.6s ease; }
+
+    body.theme-tense {
+      background:
+        radial-gradient(circle at 20% 20%, #fde68a 0%, transparent 45%),
+        radial-gradient(circle at 80% 80%, #fecdd3 0%, transparent 45%),
+        #f1f5f9;
+    }
+
+    body.theme-unhinged {
+      background:
+        radial-gradient(circle at 15% 20%, #4c1d95 0%, transparent 45%),
+        radial-gradient(circle at 85% 80%, #831843 0%, transparent 45%),
+        #1e1b4b;
+    }
+    body.theme-unhinged .footer-note { color: #cbd5e1; }
+    body.theme-unhinged .card { box-shadow: 0 24px 60px rgba(0,0,0,0.45); }
+
+    body.theme-nightmare {
+      background:
+        radial-gradient(circle at 20% 15%, #7f1d1d 0%, transparent 50%),
+        radial-gradient(circle at 80% 85%, #450a0a 0%, transparent 50%),
+        #09090b;
+    }
+    body.theme-nightmare .card {
+      border-color: #7f1d1d;
+      box-shadow: 0 0 0 1px rgba(239,68,68,0.35), 0 24px 60px rgba(0,0,0,0.65);
+    }
+    body.theme-nightmare .footer-note { color: #fca5a5; }
+
+    body.theme-boss {
+      background:
+        radial-gradient(circle at 50% 10%, #581c87 0%, transparent 55%),
+        radial-gradient(circle at 50% 90%, #991b1b 0%, transparent 55%),
+        #020617;
+    }
+    body.theme-boss .card {
+      border-color: #eab308;
+      box-shadow: 0 0 32px rgba(234,179,8,0.28), 0 24px 60px rgba(0,0,0,0.75);
+    }
+    body.theme-boss .stage-title {
+      animation: bossGlitch 2.4s infinite;
+    }
+    body.theme-boss .footer-note { color: #fde047; }
+
+    @keyframes bossGlitch {
+      0%, 92%, 100% { transform: none; text-shadow: none; }
+      94% { transform: translate(-2px, 1px); text-shadow: 2px 0 #ef4444, -2px 0 #3b82f6; }
+      96% { transform: translate(2px, -1px); text-shadow: -2px 0 #ef4444, 2px 0 #22c55e; }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="confetti-canvas"></canvas>
+
+  <div class="hud">
+    <div class="hud-group">
+      <div class="pill danger">Errors: <strong id="hud-errors">0</strong></div>
+      <div class="pill">IQ: <strong id="hud-iq">105</strong></div>
+      <div class="pill">Time: <strong id="hud-time">0:00</strong></div>
+      <div class="pill">Split: <strong id="hud-split">0.0s</strong></div>
+    </div>
+    <div class="hud-group">
+      <button class="pill mute-btn" id="hardcore-btn" type="button" title="No level skips! Official speedrun mode">💀 Hardcore: OFF</button>
+      <button class="pill mute-btn" id="badges-btn" type="button">🏆 Badges: 0/10</button>
+      <select class="level-select" id="level-select" title="Jump to any stage (1–50)"></select>
+      <button class="pill mute-btn" id="mute-btn" type="button">🔊 Sound: ON</button>
+    </div>
+  </div>
+
+  <main class="card" id="game-card">
+    <header class="card-header">
+      <div class="progress-meta">
+        <span class="brand"><span class="brand-dot"></span> EasyOnboard™ <span class="tier-badge" id="tier-badge">Warm-Up</span></span>
+        <span id="progress-label">Step 1 of 4 • 14%</span>
+      </div>
+      <div class="progress-track">
+        <div class="progress-fill" id="progress-fill"></div>
+      </div>
+    </header>
+
+    <section class="stage-body" id="stage-root"></section>
+
+    <footer class="milo-bar">
+      <div class="milo-avatar" id="milo-face" aria-hidden="true">🙂</div>
+      <div class="milo-content">
+        <div class="milo-name">Milo • UX Assistant</div>
+        <div class="milo-text" id="milo-text">Welcome! This will only take 30 seconds. Probably.</div>
+      </div>
+      <button class="hint-btn" id="hint-btn" type="button">Need a hint?</button>
+    </footer>
+  </main>
+
+  <div class="footer-note">
+    Powered by 100% Intentional Design™ • 50 Stages of Pure Pain.
+    <span style="margin-left:8px;">
+      <a href="#" id="jump-new-btn" style="color:var(--primary); font-weight:600; text-decoration:none;">Skip to New Levels (20–50) →</a>
+    </span>
+  </div>
+
+  <div class="ach-toast" id="ach-toast"></div>
+
+  <div class="badges-modal" id="badges-modal">
+    <div class="badges-panel">
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <h2 style="margin:0; font-size:19px;">🏆 Achievements & Trophies</h2>
+        <button class="btn btn-secondary" id="badges-close" style="padding:6px 12px; font-size:12px;">Close</button>
+      </div>
+      <div class="badges-grid" id="badges-list"></div>
+    </div>
+  </div>
+
+  <script src="levels-extra.js"></script>
+  <script src="meta-juice.js"></script>
+  <script>
+    // =========================================================
+    // Web Audio Synthesizer (Zero external assets required)
+    // =========================================================
+    const AudioFX = (() => {
+      let ctx = null;
+      let muted = false;
+      let volumeBoosted = false;
+
+      function ensure() {
+        if (!ctx) {
+          const AC = window.AudioContext || window.webkitAudioContext;
+          if (AC) ctx = new AC();
+        }
+        if (ctx && ctx.state === 'suspended') ctx.resume();
+      }
+
+      function tone(freq, dur, type = 'sine', gainVal = 0.08, slideTo = null) {
+        if (muted) return;
+        ensure();
+        if (!ctx) return;
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        const mult = volumeBoosted ? 1.55 : 1.0;
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, ctx.currentTime);
+        if (slideTo) {
+          osc.frequency.exponentialRampToValueAtTime(slideTo, ctx.currentTime + dur);
+        }
+        gain.gain.setValueAtTime(gainVal * mult, ctx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + dur);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start();
+        osc.stop(ctx.currentTime + dur);
+      }
+
+      return {
+        click: () => tone(560, 0.055, 'triangle', 0.07, 420),
+        dodge: () => tone(320, 0.09, 'sine', 0.06, 680),
+        error: () => {
+          tone(190, 0.14, 'sawtooth', 0.07, 130);
+          setTimeout(() => tone(140, 0.18, 'sawtooth', 0.07, 105), 110);
+        },
+        ding: () => {
+          tone(587, 0.1, 'triangle', 0.08);
+          setTimeout(() => tone(880, 0.18, 'triangle', 0.09), 90);
+        },
+        win: () => {
+          [523, 659, 784, 1046].forEach((f, i) => {
+            setTimeout(() => tone(f, 0.22, 'triangle', 0.09), i * 110);
+          });
+        },
+        loudBeep: () => {
+          volumeBoosted = true;
+          tone(880, 0.22, 'square', 0.12);
+        },
+        setMuted: (m) => { muted = m; },
+        isMuted: () => muted,
+        isBoosted: () => volumeBoosted
+      };
+    })();
+
+    // =========================================================
+    // Game State & Gaslighting Engine
+    // =========================================================
+    const state = {
+      stage: 0,
+      errors: 0,
+      iq: 105,
+      startTime: Date.now(),
+      finished: false,
+      muteClicks: 0,
+      hintUsedOnStage: -1,
+      cleanup: null
+    };
+
+    const FAKE_PROGRESS = [
+      { label: 'Step 1 of 4 • 14%', pct: 14, tier: 'Warm-Up', cls: '' },
+      { label: 'Step 2 of 4 • 48%', pct: 48, tier: 'Warm-Up', cls: '' },
+      { label: 'Step 3 of 4 • 79%', pct: 79, tier: 'Warm-Up', cls: '' },
+      { label: 'Step 4 of 5 (revised) • 84%', pct: 84, tier: 'Warm-Up', cls: '' },
+      { label: 'Step 5 of 6 • 91%', pct: 91, tier: 'Annoying', cls: 't-annoying' },
+      { label: 'Step 6 of 6 • 99%', pct: 99, tier: 'Annoying', cls: 't-annoying' },
+      { label: 'Step 6.5 of 6 • 99.4%', pct: 99.4, tier: 'Annoying', cls: 't-annoying' },
+      { label: 'Step 8 of 7 • 99.8%', pct: 99.8, tier: 'Annoying', cls: 't-annoying' },
+      { label: 'Almost Done™ • 99.94%', pct: 99.94, tier: 'Annoying', cls: 't-annoying' },
+      { label: 'Step 10 of 9 (bonus) • 99.95%', pct: 99.95, tier: 'Psychological', cls: 't-psych' },
+      { label: 'Step 11 of 9 • 99.96%', pct: 99.96, tier: 'Psychological', cls: 't-psych' },
+      { label: 'Step 12 of 9 • 99.97%', pct: 99.97, tier: 'Psychological', cls: 't-psych' },
+      { label: 'Step 13 of 9 • 99.98%', pct: 99.98, tier: 'Psychological', cls: 't-psych' },
+      { label: 'Step 14 of 9 • 99.985%', pct: 99.985, tier: 'Psychological', cls: 't-psych' },
+      { label: 'Step 15 of 9 • 99.991%', pct: 99.991, tier: 'Hard', cls: 't-psych' },
+      { label: 'Step 16 of 9 • 99.994%', pct: 99.994, tier: 'Hard', cls: 't-unhinged' },
+      { label: 'Step 17 of 9 • 99.996%', pct: 99.996, tier: 'Unhinged', cls: 't-unhinged' },
+      { label: 'Step 18 of 9 • 99.998%', pct: 99.998, tier: 'Unhinged', cls: 't-unhinged' },
+      { label: 'Step 19 • BOSS FIGHT • 99.999%', pct: 99.999, tier: 'Final Boss', cls: 't-boss' },
+      { label: 'Final Step (For Real This Time) • 99.9999%', pct: 99.9999, tier: 'Final Boss', cls: 't-boss' },
+      { label: 'Complete • 100% (Somehow)', pct: 100, tier: 'Survivor', cls: '' }
+    ];
+
+    const STAGE_HINTS = [
+      "Look at the heading. You don't HAVE to chase the button—or chase it 6 times until it gets tired.",
+      "Scroll the Terms box all the way down twice to reveal the real checkbox. Then bait the Accept/Decline swap!",
+      "Your mouse skips 50% on purpose. Click the slider and use your Arrow keys, OR click the big percentage number to type 50.",
+      "Count to 4, then WAIT for the red fake-out to turn back to green before your 5th click.",
+      "Every rule is literal. Remember your User Errors count is right at the top left!",
+      "Don't just wait. Grab the right edge of the blue progress bar and physically drag it to 100%.",
+      "Stop clicking X! Drag the pop-up windows out of the way by their dark title bars.",
+      "You started on an odd number and the buttons move by 2. Click Reset to get an even number first.",
+      "Literally do not touch your mouse or keyboard. Ignore EVERY fake alert until 0.0s.",
+      "The 5th star is broken—steal the golden ★ right out of the instruction sentence!",
+      "Milo's hand turns each switch back off after ~2.4 seconds. Click all 4 switches ON quickly!",
+      "Uncheck 'Helpful Autocorrect™' below the box (click it twice), OR paste the phrase in!",
+      "Every big flashy button is a fake ad. Look at the tiny plain grey link at the very bottom.",
+      "Round 1 lies once—answer the new equation. On Round 3, you can just admit you don't care (or do the math!).",
+      "Read the top line EVERY question! It switches between clicking the INK COLOR and clicking the WORD.",
+      "Memorize the red walls before clicking START—they stay faintly visible at ~9% opacity. Ignore the yellow Shortcut arrow!",
+      "Lock slots 1 to 4 in order (4, 8, 1, 5). Click LOCK just a split second before your target digit arrives!",
+      "Your cursor moves opposite to your mouse (180° inverted). Move slowly and line up the tip of the pointer with each green orb.",
+      "Hold the button on GREEN, release before RED hits, and dismiss the pop-up with 'Later' (never 'Update Now').",
+      "Phase 1: Catch the green trophy 5x (wait on red bait, ignore decoys). Phase 2: Click step1, step2, step3 in order in the BSOD. Phase 3: Hold your inverted cursor on the golden trophy while dodging FATAL orbs!"
+    ];
+
+    // Merge the 30 extra progressively harder levels (Stages 20–49) before Finale (Stage 50)
+    const EXTRA = window.EXTRA_LEVELS || { meta: [], renderers: [] };
+    if (EXTRA.meta.length) {
+      FAKE_PROGRESS.splice(19, 0, ...EXTRA.meta.map(m => ({ label: m.label, pct: m.pct, tier: m.tier, cls: m.cls })));
+      STAGE_HINTS.splice(19, 0, ...EXTRA.meta.map(m => m.hint));
+    }
+
+    const $ = (id) => document.getElementById(id);
+
+    window.GameAPI = {
+      AudioFX,
+      setMilo: (...a) => setMilo(...a),
+      recordError: (...a) => recordError(...a),
+      nextStage: (...a) => nextStage(...a),
+      setCleanup: (fn) => { state.cleanup = fn; }
+    };
+
+    function setMilo(text, face = '🙂') {
+      $('milo-text').textContent = text;
+      const el = $('milo-face');
+      el.textContent = face;
+      el.classList.remove('pop');
+      void el.offsetWidth;
+      el.classList.add('pop');
+    }
+
+    function recordError(msg, face = '😏') {
+      state.errors += 1;
+      state.iq = Math.max(42, state.iq - 3);
+      $('hud-errors').textContent = state.errors;
+      $('hud-iq').textContent = state.iq <= 60 ? `${state.iq} (concerning)` : state.iq;
+      AudioFX.error();
+
+      const card = $('game-card');
+      card.classList.remove('shake');
+      void card.offsetWidth;
+      card.classList.add('shake');
+
+      if (msg) setMilo(msg, face);
+      if (window.MetaJuice) window.MetaJuice.onError(state.errors);
+    }
+
+    function formatTime(ms) {
+      const s = Math.floor(ms / 1000);
+      const m = Math.floor(s / 60);
+      const rem = s % 60;
+      return `${m}:${String(rem).padStart(2, '0')}`;
+    }
+
+    setInterval(() => {
+      if (!state.finished) {
+        $('hud-time').textContent = formatTime(Date.now() - state.startTime);
+      }
+    }, 500);
+
+    // Troll Mute Button
+    $('mute-btn').addEventListener('click', () => {
+      state.muteClicks += 1;
+      if (state.muteClicks === 1) {
+        AudioFX.loudBeep();
+        $('mute-btn').textContent = '🔊 Sound: 150%';
+        setMilo("Oh, you wanted it LOUDER? Say no more.", '😎');
+      } else {
+        const nextMuted = !AudioFX.isMuted();
+        AudioFX.setMuted(nextMuted);
+        $('mute-btn').textContent = nextMuted ? '🔇 Muted (Coward)' : '🔊 Sound: ON';
+        if (nextMuted) {
+          setMilo("Muting me won't silence the voice in your head.", '🙄');
+          if (window.MetaJuice) window.MetaJuice.onMute();
+        } else {
+          AudioFX.click();
+          setMilo("Welcome back to audio.", '🙂');
+        }
+      }
+    });
+
+    // Smug Hint Button
+    $('hint-btn').addEventListener('click', () => {
+      if (state.finished) return;
+      if (state.hintUsedOnStage !== state.stage) {
+        state.hintUsedOnStage = state.stage;
+        if (window.MetaJuice) window.MetaJuice.onHint();
+        recordError(`Fine. Here's a hint: ${STAGE_HINTS[state.stage]}`, '🤦');
+      } else {
+        AudioFX.click();
+        setMilo(`I already told you: ${STAGE_HINTS[state.stage]}`, '😑');
+      }
+    });
+
+    function nextStage(praiseMsg, face = '😮') {
+      if (state.cleanup) {
+        state.cleanup();
+        state.cleanup = null;
+      }
+      AudioFX.ding();
+      state.stage += 1;
+      if (praiseMsg) setMilo(praiseMsg, face);
+      renderStage();
+    }
+
+    function updateProgress() {
+      const p = FAKE_PROGRESS[Math.min(state.stage, FAKE_PROGRESS.length - 1)];
+      $('progress-label').textContent = p.label;
+      $('progress-fill').style.width = p.pct + '%';
+      const badge = $('tier-badge');
+      badge.textContent = p.tier;
+      badge.className = 'tier-badge ' + (p.cls || '');
+    }
+
+    function jumpToStage(idx, msg, face = '🔥') {
+      if (state.cleanup) {
+        state.cleanup();
+        state.cleanup = null;
+      }
+      state.finished = false;
+      state.stage = idx;
+      state.hintUsedOnStage = -1;
+      AudioFX.ding();
+      if (msg) setMilo(msg, face);
+      renderStage();
+    }
+
+    // Populate Level Select Dropdown (1–50)
+    const levelSelect = $('level-select');
+    for (let i = 0; i < FAKE_PROGRESS.length - 1; i++) {
+      const opt = document.createElement('option');
+      opt.value = i;
+      opt.textContent = `Lv ${i + 1} (${FAKE_PROGRESS[i].tier})`;
+      levelSelect.appendChild(opt);
+    }
+    levelSelect.addEventListener('change', () => {
+      const idx = Number(levelSelect.value);
+      jumpToStage(idx, `Warped to Stage ${idx + 1}. Good luck!`, '🌀');
+    });
+
+    // Quick Jump to New Levels (20–50)
+    $('jump-new-btn').addEventListener('click', (e) => {
+      e.preventDefault();
+      jumpToStage(19, "Jumping straight into the 30 brand-new levels? Respect.", '🔥');
+    });
+
+    // =========================================================
+    // Stage Renderers (50 Handcrafted Cursed UI Stages)
+    // =========================================================
+    function renderStage() {
+      updateProgress();
+      const root = $('stage-root');
+      root.innerHTML = '';
+
+      const stages = [
+        renderStage1,
+        renderStage2,
+        renderStage3,
+        renderStage4,
+        renderStage5,
+        renderStage6,
+        renderStage7,
+        renderStage8,
+        renderStage9,
+        renderStage10_Stars,
+        renderStage11_UselessSwitches,
+        renderStage12_Autocorrect,
+        renderStage13_FakeDownloads,
+        renderStage14_MathGaslight,
+        renderStage15_Stroop,
+        renderStage16_InvisibleMaze,
+        renderStage17_SpinCode,
+        renderStage18_InvertedMouse,
+        renderStage19_BossGauntlet,
+        ...EXTRA.renderers,
+        renderStage20_Finale,
+        renderVictory
+      ];
+
+      const totalPlayable = stages.length - 1;
+      $('hint-btn').style.display = state.stage >= totalPlayable ? 'none' : 'inline-block';
+      if (state.stage < totalPlayable) {
+        levelSelect.value = String(state.stage);
+      }
+      if (window.MetaJuice) window.MetaJuice.onStageEnter(state.stage, totalPlayable);
+
+      stages[state.stage](root);
+    }
+
+    // ---------------------------------------------------------
+    // STAGE 1: Just Click Continue
+    // ---------------------------------------------------------
+    function renderStage1(root) {
+      root.innerHTML = `
+        <div>
+          <h1 class="stage-title">Just Click <span class="secret-word" id="secret-continue">Continue</span>.</h1>
+          <p class="stage-sub">Let's start with something impossible to mess up. Click the blue button below.</p>
+          <div class="arena" id="s1-arena">
+            <button class="btn btn-primary" id="s1-btn" style="position:absolute; left:50%; top:50%; transform:translate(-50%,-50%);">
+              Continue →
+            </button>
+          </div>
+        </div>
+      `;
+
+      let dodges = 0;
+      const arena = $('s1-arena');
+      const btn = $('s1-btn');
+      const taunts = [
+        "Whoa, slippery mouse you've got there.",
+        "Almost! Have you tried using your dominant hand?",
+        "You're really making this look harder than it is.",
+        "I promise it's not moving. Your desk might be slanted.",
+        "Okay, this is getting awkward to watch.",
+        "Phew, okay, the button is getting tired. Maybe now?"
+      ];
+
+      $('secret-continue').addEventListener('click', () => {
+        nextStage("Wait... you clicked the title? Ugh. Fine, I'll allow it.", '😒');
+      });
+
+      function dodgeButton() {
+        if (dodges >= 6) return;
+        dodges += 1;
+        AudioFX.dodge();
+        const pad = 16;
+        const maxX = Math.max(pad, arena.clientWidth - btn.offsetWidth - pad);
+        const maxY = Math.max(pad, arena.clientHeight - btn.offsetHeight - pad);
+        const nx = pad + Math.random() * (maxX - pad);
+        const ny = pad + Math.random() * (maxY - pad);
+        btn.style.transform = 'none';
+        btn.style.left = nx + 'px';
+        btn.style.top = ny + 'px';
+
+        if (dodges === 3) {
+          const decoy = document.createElement('button');
+          decoy.className = 'btn btn-primary';
+          decoy.textContent = 'Continue →';
+          decoy.style.cssText = 'position:absolute; left:24px; bottom:18px; opacity:0.92;';
+          decoy.addEventListener('click', () => {
+            decoy.remove();
+            recordError("Oops! That was 'Continue (Do Nothing)'. Classic mistake.", '🤭');
+          });
+          arena.appendChild(decoy);
+        }
+
+        if (dodges >= 6) {
+          btn.textContent = 'Continue 💦';
+          setMilo(taunts[5], '😅');
+        } else {
+          setMilo(taunts[dodges - 1], '😏');
+        }
+      }
+
+      btn.addEventListener('mouseenter', dodgeButton);
+      btn.addEventListener('click', () => {
+        if (dodges < 6) {
+          dodgeButton();
+          return;
+        }
+        nextStage("You caught an exhausted button. Truly inspiring.", '👏');
+      });
+    }
+
+    // ---------------------------------------------------------
+    // STAGE 2: Terms & Conditions
+    // ---------------------------------------------------------
+    function renderStage2(root) {
+      root.innerHTML = `
+        <div>
+          <h1 class="stage-title">Review Our Very Brief Terms</h1>
+          <p class="stage-sub">Please read every single word carefully before accepting. We can tell if you skim.</p>
+          <div class="tos-box" id="tos-box">
+            <p><strong>Section 1.</strong> By continuing, you acknowledge that any frustration experienced during this session is 100% a skill issue and not the fault of EasyOnboard™.</p>
+            <p><strong>Section 2.</strong> You agree that Milo is doing his best and deserves a 5-star review regardless of emotional damage incurred.</p>
+            <p><strong>Section 3.</strong> Clicking "Decline" will be interpreted as personal hostility toward our engineering team.</p>
+            <p><strong>Section 4.</strong> Scroll down to locate the actual agreement checkbox. No, it isn't outside the box. Why would it be?</p>
+            <p><strong>Section 5.</strong> Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam.</p>
+            <p><strong>Section 6.</strong> Still scrolling? Good. Keep going. Almost there.</p>
+          </div>
+          <div class="btn-row" id="tos-actions">
+            <button class="btn btn-secondary" id="tos-decline">Decline</button>
+            <button class="btn btn-success" id="tos-accept">Accept Terms</button>
+          </div>
+        </div>
+      `;
+
+      const box = $('tos-box');
+      const actions = $('tos-actions');
+      const acceptBtn = $('tos-accept');
+      const declineBtn = $('tos-decline');
+
+      let scrollStage = 0;
+      let checked = false;
+      let swapped = false;
+
+      box.addEventListener('scroll', () => {
+        if (box.scrollTop + box.clientHeight >= box.scrollHeight - 8) {
+          if (scrollStage === 0) {
+            scrollStage = 1;
+            AudioFX.dodge();
+            const extra = document.createElement('div');
+            extra.innerHTML = `
+              <p><strong>Addendum B (Just Added!):</strong> Whoa, you scrolled way too fast. Let's add a few more paragraphs so you really absorb the vibes.</p>
+              <p><strong>Section 7.</strong> In the event of a mouse slip, EasyOnboard™ reserves the right to laugh quietly.</p>
+              <p><strong>Section 8.</strong> You forfeit the right to say "I didn't click that" when you clearly did.</p>
+              <p><strong>Section 9.</strong> Okay, fine. Here is the checkbox:</p>
+              <label class="tos-check-wrap">
+                <input type="checkbox" id="real-tos-check" />
+                <span>I have read all 47,291 words (I am lying)</span>
+              </label>
+            `;
+            box.appendChild(extra);
+            setMilo("Slow down! You didn't read Addendum B.", '🤨');
+            $('real-tos-check').addEventListener('change', (e) => {
+              checked = e.target.checked;
+              AudioFX.click();
+              if (checked) setMilo("Great! Now just click Accept. Don't mess it up.", '🙂');
+            });
+          }
+        }
+      });
+
+      acceptBtn.addEventListener('mouseenter', () => {
+        if (checked && !swapped) {
+          swapped = true;
+          AudioFX.dodge();
+          actions.insertBefore(acceptBtn, declineBtn);
+          setMilo("Oops, layout shift! Happens to the best of us.", '😇');
+        }
+      });
+
+      declineBtn.addEventListener('click', () => {
+        checked = false;
+        swapped = false;
+        const cb = $('real-tos-check');
+        if (cb) cb.checked = false;
+        actions.insertBefore(declineBtn, acceptBtn);
+        recordError("Why did you click Decline?! You literally just clicked Decline.", '😱');
+      });
+
+      acceptBtn.addEventListener('click', () => {
+        if (!checked) {
+          recordError("You didn't check the box inside the Terms! Nobody reads anymore.", '😒');
+          return;
+        }
+        nextStage("Legally bound. No take-backs.", '📜');
+      });
+    }
+
+    // ---------------------------------------------------------
+    // STAGE 3: Set Volume to Exactly 50%
+    // ---------------------------------------------------------
+    function renderStage3(root) {
+      root.innerHTML = `
+        <div>
+          <h1 class="stage-title">Calibrate Your Audio</h1>
+          <p class="stage-sub">For optimal discomfort, please set the volume slider to <strong>exactly 50%</strong>.</p>
+          <div class="vol-display">
+            <span class="vol-num" id="vol-num" title="Current volume">12%</span>
+          </div>
+          <div class="slider-wrap" id="slider-wrap">
+            <input type="range" min="0" max="100" value="12" class="cursed-slider" id="vol-slider" />
+          </div>
+        </div>
+      `;
+
+      const slider = $('vol-slider');
+      const numEl = $('vol-num');
+      const wrap = $('slider-wrap');
+      let lastVal = 12;
+      let usingKeyboard = false;
+      let misses = 0;
+      let solved = false;
+
+      function complete50() {
+        if (solved) return;
+        solved = true;
+        slider.value = 50;
+        numEl.textContent = '50%';
+        numEl.style.color = 'var(--success)';
+        wrap.style.transform = 'rotate(0deg)';
+        setTimeout(() => {
+          nextStage("50% on the nose. Did you actually use your brain?", '🤯');
+        }, 550);
+      }
+
+      slider.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowLeft' || e.key === 'ArrowRight' || e.key === 'ArrowUp' || e.key === 'ArrowDown') {
+          usingKeyboard = true;
+        }
+      });
+
+      slider.addEventListener('pointerdown', () => {
+        usingKeyboard = false;
+      });
+
+      slider.addEventListener('input', () => {
+        if (solved) return;
+        let v = Number(slider.value);
+
+        // Tilt the slider slightly for comic effect
+        const tilt = ((v - 50) / 50) * 4.5;
+        wrap.style.transform = `rotate(${tilt}deg)`;
+
+        if (v === 50) {
+          if (usingKeyboard) {
+            complete50();
+            return;
+          }
+          // Skip 50 on mouse drag!
+          v = lastVal < 50 ? 51 : 49;
+          slider.value = v;
+          misses += 1;
+          AudioFX.dodge();
+          if (misses === 1) setMilo(`Ooh, ${v}%! So close. Steady hands, champ.`, '😏');
+          else if (misses === 3) setMilo("Still missing 50%? Maybe your mouse DPI is too high. Or try keys.", '🧐');
+          else if (misses >= 5) recordError(`${v}% again. You know keyboards have arrow keys, right?`, '😬');
+        }
+        lastVal = v;
+        numEl.textContent = v + '%';
+      });
+
+      // Secret 2nd solution: clicking the big number lets you type 50
+      numEl.addEventListener('click', () => {
+        if (solved) return;
+        const inp = document.createElement('input');
+        inp.type = 'number';
+        inp.className = 'vol-input';
+        inp.value = slider.value;
+        numEl.replaceWith(inp);
+        inp.focus();
+        inp.select();
+
+        let committed = false;
+        function commit() {
+          if (committed) return;
+          committed = true;
+          const val = Number(inp.value);
+          inp.replaceWith(numEl);
+          if (val === 50) {
+            complete50();
+          } else {
+            slider.value = Math.max(0, Math.min(100, isNaN(val) ? 12 : val));
+            numEl.textContent = slider.value + '%';
+            recordError(`You typed "${inp.value}" when the goal was 50. Bold.`, '🤨');
+          }
+        }
+
+        inp.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter') commit();
+        });
+        inp.addEventListener('blur', commit);
+      });
+    }
+
+    // ---------------------------------------------------------
+    // STAGE 4: Human Verification (Red/Green Reflex Trap)
+    // ---------------------------------------------------------
+    function renderStage4(root) {
+      root.innerHTML = `
+        <div>
+          <h1 class="stage-title">Quick Human Check</h1>
+          <p class="stage-sub">We need to make sure you aren't a very clumsy robot.</p>
+          <div class="verify-box" id="v-box">
+            <div class="captcha-row" id="fake-cap">
+              <div class="fake-checkbox" id="fake-cb"></div>
+              <span style="font-weight:700; font-size:15px;">I am definitely a human</span>
+            </div>
+          </div>
+        </div>
+      `;
+
+      let timerId = null;
+      state.cleanup = () => { if (timerId) clearTimeout(timerId); };
+
+      $('fake-cap').addEventListener('click', () => {
+        AudioFX.click();
+        startReflexTest();
+      });
+
+      function startReflexTest() {
+        const box = $('v-box');
+        let count = 0;
+        let isRed = false;
+
+        box.innerHTML = `
+          <div style="font-weight:700; font-size:15px; text-align:center;">
+            Click the <span style="color:var(--success)">GREEN</span> button <strong>5 times</strong>.<br/>
+            <span style="color:var(--danger); font-size:13px;">Do NOT click if it turns RED.</span>
+          </div>
+          <div style="font-size:13px; color:var(--muted); font-weight:700;" id="r-count">Progress: 0 / 5</div>
+          <button class="btn btn-success reflex-btn" id="r-btn">CLICK ME (0/5)</button>
+        `;
+        setMilo("Simple instructions. Let's see how you ruin this.", '🙂');
+
+        const btn = $('r-btn');
+        const counter = $('r-count');
+
+        btn.addEventListener('click', () => {
+          if (isRed) {
+            if (timerId) clearTimeout(timerId);
+            isRed = false;
+            count = 0;
+            btn.className = 'btn btn-success reflex-btn';
+            btn.style.transform = 'translateX(0)';
+            btn.textContent = 'CLICK ME (0/5)';
+            counter.textContent = 'Progress: 0 / 5';
+            recordError("It was BRIGHT RED. I literally just said DO NOT click red.", '🤦');
+            return;
+          }
+
+          count += 1;
+          AudioFX.click();
+          counter.textContent = `Progress: ${count} / 5`;
+
+          if (count === 2) {
+            btn.style.transform = 'translateX(75px)';
+            btn.textContent = `CLICK ME (${count}/5)`;
+          } else if (count === 3) {
+            btn.style.transform = 'translateX(-55px)';
+            btn.textContent = `CLICK ME (${count}/5)`;
+          } else if (count === 4) {
+            // The bait! Turn red immediately!
+            isRed = true;
+            btn.style.transform = 'translateX(0)';
+            btn.className = 'btn btn-danger reflex-btn';
+            btn.textContent = 'CLICK NOW!! (4/5)';
+            setMilo("One more! Go go go!", '😈');
+            timerId = setTimeout(() => {
+              isRed = false;
+              btn.className = 'btn btn-success reflex-btn';
+              btn.textContent = 'Okay, now. (4/5)';
+              setMilo("Oh, you actually waited. Boring.", '😒');
+            }, 1700);
+          } else if (count >= 5) {
+            nextStage("Human status: begrudgingly verified.", '🤖');
+          } else {
+            btn.textContent = `CLICK ME (${count}/5)`;
+          }
+        });
+      }
+    }
+
+    // ---------------------------------------------------------
+    // STAGE 5: Cursed Password Creator
+    // ---------------------------------------------------------
+    function renderStage5(root) {
+      root.innerHTML = `
+        <div>
+          <h1 class="stage-title">Create a Secure Password</h1>
+          <p class="stage-sub">Security is our top priority. Follow all requirements below.</p>
+          <input type="text" class="pw-input" id="pw-input" placeholder="Type your password..." autocomplete="off" />
+          <ul class="rules-list" id="pw-rules"></ul>
+          <div class="btn-row">
+            <button class="btn btn-primary" id="pw-submit">Save Password</button>
+          </div>
+        </div>
+      `;
+
+      const input = $('pw-input');
+      const list = $('pw-rules');
+      let unlockedCount = 1;
+
+      const rules = [
+        { text: () => 'At least 6 characters long', test: (v) => v.length >= 6 },
+        { text: () => 'Must include a number (0–9)', test: (v) => /\d/.test(v) },
+        { text: () => 'Must include an UPPERCASE letter', test: (v) => /[A-Z]/.test(v) },
+        { text: () => `Must include your current User Errors count (${state.errors})`, test: (v) => v.includes(String(state.errors)) },
+        { text: () => 'Must include the word "sorry" (apologize to Milo)', test: (v) => v.toLowerCase().includes('sorry') }
+      ];
+
+      function renderRules() {
+        const val = input.value;
+        // Unlock next rule sequentially when all currently visible rules pass
+        while (unlockedCount < rules.length && rules.slice(0, unlockedCount).every(r => r.test(val))) {
+          unlockedCount += 1;
+          AudioFX.click();
+          if (unlockedCount === 4) setMilo("Oh, and let's add a personal touch.", '😏');
+          if (unlockedCount === 5) setMilo("One last teeny requirement.", '😇');
+        }
+
+        list.innerHTML = '';
+        for (let i = 0; i < unlockedCount; i++) {
+          const ok = rules[i].test(val);
+          const li = document.createElement('li');
+          li.className = 'rule-item' + (ok ? ' pass' : '');
+          li.textContent = `${ok ? '✓' : '✗'}  ${rules[i].text()}`;
+          list.appendChild(li);
+        }
+      }
+
+      input.addEventListener('input', renderRules);
+      renderRules();
+      input.focus();
+
+      $('pw-submit').addEventListener('click', () => {
+        const val = input.value;
+        const allPass = unlockedCount === rules.length && rules.every(r => r.test(val));
+        if (!allPass) {
+          recordError("Your password doesn't meet the rules. (Notice your error count just changed!)", '😈');
+          renderRules();
+          return;
+        }
+        nextStage("Apology accepted. Password strength: emotionally fragile.", '💅');
+      });
+    }
+
+    // ---------------------------------------------------------
+    // STAGE 6: Stuck at 99% Loading Bar
+    // ---------------------------------------------------------
+    function renderStage6(root) {
+      root.innerHTML = `
+        <div>
+          <h1 class="stage-title">Finalizing Your Profile...</h1>
+          <p class="stage-sub" id="s6-eta">Estimated time remaining: 2 seconds</p>
+          <div class="stuck-bar-outer" id="s6-outer">
+            <div class="stuck-bar-inner" id="s6-inner">
+              <div class="stuck-handle" id="s6-handle" title="99%"></div>
+            </div>
+          </div>
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-top:10px;">
+            <strong id="s6-pct" style="font-size:15px;">0%</strong>
+            <button class="btn btn-secondary" id="s6-cancel">Cancel</button>
+          </div>
+        </div>
+      `;
+
+      const outer = $('s6-outer');
+      const inner = $('s6-inner');
+      const handle = $('s6-handle');
+      const pctEl = $('s6-pct');
+      const etaEl = $('s6-eta');
+
+      let pct = 0;
+      let dragging = false;
+      let stuck = false;
+      let done = false;
+
+      const etas = [
+        'Estimated time remaining: 1 second',
+        'Estimated time remaining: 4 seconds',
+        'Estimated time remaining: 19 minutes',
+        'Estimated time remaining: 3 business days',
+        'Estimated time remaining: Heat death of the universe'
+      ];
+      let etaIdx = 0;
+
+      const ramp = setInterval(() => {
+        if (pct < 99) {
+          pct = Math.min(99, pct + (pct < 85 ? 7 : 2));
+          inner.style.width = pct + '%';
+          pctEl.textContent = pct + '%';
+          if (pct === 99) {
+            stuck = true;
+            clearInterval(ramp);
+            setMilo("Almost there! Just hang tight.", '🙂');
+          }
+        }
+      }, 90);
+
+      const etaTimer = setInterval(() => {
+        if (!stuck || done) return;
+        etaEl.textContent = etas[etaIdx % etas.length];
+        etaIdx += 1;
+        if (etaIdx === 3) {
+          setMilo("Still waiting? Some people have to drag things across the finish line themselves.", '😏');
+        }
+      }, 2600);
+
+      function onMove(e) {
+        if (!dragging || done) return;
+        const rect = outer.getBoundingClientRect();
+        const rel = ((e.clientX - rect.left) / rect.width) * 100;
+        if (rel >= 99.6) {
+          done = true;
+          dragging = false;
+          inner.style.width = '100%';
+          pctEl.textContent = '100%!';
+          nextStage("Look at you, doing the computer's job for it.", '💪');
+        } else if (rel > 90) {
+          inner.style.width = rel.toFixed(1) + '%';
+          pctEl.textContent = rel.toFixed(1) + '%';
+        }
+      }
+
+      function onUp() {
+        if (!dragging || done) return;
+        dragging = false;
+        inner.style.width = '99%';
+        pctEl.textContent = '99%';
+      }
+
+      handle.addEventListener('pointerdown', (e) => {
+        if (!stuck) return;
+        e.preventDefault();
+        dragging = true;
+      });
+      window.addEventListener('pointermove', onMove);
+      window.addEventListener('pointerup', onUp);
+
+      $('s6-cancel').addEventListener('click', () => {
+        recordError("Cancelling... stuck at 99%. Nice try.", '😂');
+      });
+
+      state.cleanup = () => {
+        clearInterval(ramp);
+        clearInterval(etaTimer);
+        window.removeEventListener('pointermove', onMove);
+        window.removeEventListener('pointerup', onUp);
+      };
+    }
+
+    // ---------------------------------------------------------
+    // STAGE 7: Pop-Up Apocalypse
+    // ---------------------------------------------------------
+    function renderStage7(root) {
+      root.innerHTML = `
+        <div>
+          <h1 class="stage-title">Just One Quick Notification</h1>
+          <p class="stage-sub">Click the button below to proceed. Please disregard any minor offers.</p>
+          <div class="popup-arena" id="p-arena">
+            <button class="btn btn-success" id="p-real-btn">Proceed Anyway →</button>
+          </div>
+        </div>
+      `;
+
+      const arena = $('p-arena');
+      let zTop = 10;
+      let popupCount = 0;
+      let xClicks = 0;
+
+      const ads = [
+        ['🔥 WAIT! DON\'T GO!', 'Claim 0% OFF your next existential crisis!'],
+        ['🍪 Cookie Notice', 'We use cookies to remember every mistake you made today.'],
+        ['⚡ Speed Up Your Mouse!', 'Our AI detected your clicking is 42% below average.'],
+        ['📣 Survey (1 of 99)', 'On a scale of 10 to 10, how much do you love Milo?'],
+        ['🎁 You Won Nothing!', 'Click X to immediately receive two more pop-ups!'],
+        ['🛡️ Antivirus Alert', 'Warning: Excessive rage detected near keyboard.']
+      ];
+
+      function spawnPopup(x, y) {
+        if (popupCount >= 11) return;
+        popupCount += 1;
+        const [title, body] = ads[(popupCount - 1) % ads.length];
+        const el = document.createElement('div');
+        el.className = 'fake-popup';
+        el.style.left = x + 'px';
+        el.style.top = y + 'px';
+        el.style.zIndex = ++zTop;
+
+        el.innerHTML = `
+          <div class="popup-bar">
+            <span>${title}</span>
+            <button class="popup-x" type="button" aria-label="Close">✕</button>
+          </div>
+          <div class="popup-content">${body}</div>
+        `;
+
+        const bar = el.querySelector('.popup-bar');
+        const xBtn = el.querySelector('.popup-x');
+
+        // Clicking X spawns TWO more!
+        xBtn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          xClicks += 1;
+          el.remove();
+          popupCount -= 1;
+          const rx1 = Math.max(10, Math.min(arena.clientWidth - 255, 80 + Math.random() * 240));
+          const ry1 = Math.max(10, Math.min(arena.clientHeight - 115, 25 + Math.random() * 110));
+          const rx2 = Math.max(10, Math.min(arena.clientWidth - 255, 60 + Math.random() * 260));
+          const ry2 = Math.max(10, Math.min(arena.clientHeight - 115, 20 + Math.random() * 115));
+          spawnPopup(rx1, ry1);
+          spawnPopup(rx2, ry2);
+          if (xClicks === 1) recordError("Oops! Closing one spawns two. Hydra UX!", '🐍');
+          else if (xClicks === 3) recordError("Clicking X is clearly making it worse. Try dragging them?", '😏');
+          else recordError("More pop-ups! You just can't help yourself.", '😂');
+        });
+
+        // Dragging by title bar moves them out of the way
+        let drag = false, ox = 0, oy = 0;
+        bar.addEventListener('pointerdown', (e) => {
+          if (e.target === xBtn) return;
+          drag = true;
+          el.style.zIndex = ++zTop;
+          const r = el.getBoundingClientRect();
+          ox = e.clientX - r.left;
+          oy = e.clientY - r.top;
+          bar.setPointerCapture(e.pointerId);
+        });
+        bar.addEventListener('pointermove', (e) => {
+          if (!drag) return;
+          const ar = arena.getBoundingClientRect();
+          el.style.left = (e.clientX - ar.left - ox) + 'px';
+          el.style.top = (e.clientY - ar.top - oy) + 'px';
+        });
+        bar.addEventListener('pointerup', () => { drag = false; });
+
+        arena.appendChild(el);
+      }
+
+      // Spawn 3 initial popups covering the center button
+      const cx = Math.max(40, (arena.clientWidth - 245) / 2);
+      spawnPopup(cx - 24, 52);
+      spawnPopup(cx + 18, 72);
+      spawnPopup(cx - 4, 62);
+
+      $('p-real-btn').addEventListener('click', () => {
+        nextStage("You discovered window dragging. Welcome to 1984!", '🖥️');
+      });
+    }
+
+    // ---------------------------------------------------------
+    // STAGE 8: Cursed Year Picker (Reach 2000)
+    // ---------------------------------------------------------
+    function renderStage8(root) {
+      root.innerHTML = `
+        <div>
+          <h1 class="stage-title">Verify Your Birth Year</h1>
+          <p class="stage-sub">For testing purposes, please select the year <strong>2000</strong> and click Confirm.</p>
+          <div class="year-box">
+            <div class="year-value" id="y-val">1999</div>
+            <div class="year-controls">
+              <button class="btn btn-secondary" id="y-minus">− 1</button>
+              <button class="btn btn-secondary" id="y-plus">+ 1</button>
+              <button class="btn btn-secondary" id="y-reset">Reset</button>
+              <button class="btn btn-primary" id="y-confirm">Confirm</button>
+            </div>
+          </div>
+        </div>
+      `;
+
+      let year = 1999;
+      let taps = 0;
+
+      function update() {
+        $('y-val').textContent = year;
+      }
+
+      $('y-plus').addEventListener('click', () => {
+        year += 2; // Evil!
+        taps += 1;
+        AudioFX.click();
+        update();
+        if (taps === 2) setMilo("Oops, overshot! Try clicking gentler.", '😇');
+        if (taps === 6) setMilo("Odd numbers sure are stubborn. Maybe start fresh?", '🤨');
+      });
+
+      $('y-minus').addEventListener('click', () => {
+        year -= 2; // Evil!
+        taps += 1;
+        AudioFX.click();
+        update();
+        if (taps === 4) setMilo("Hmm. Math isn't mathing for you today.", '😏');
+      });
+
+      $('y-reset').addEventListener('click', () => {
+        year = 1996; // Even number!
+        AudioFX.dodge();
+        update();
+        setMilo("Reset to factory default (1996). Good luck!", '🙂');
+      });
+
+      $('y-confirm').addEventListener('click', () => {
+        if (year === 2000) {
+          nextStage("Y2K survived. Your math teacher would be mildly relieved.", '📅');
+        } else {
+          recordError(`${year} is not 2000. Did you even look at the number?`, '😒');
+        }
+      });
+    }
+
+    // ---------------------------------------------------------
+    // STAGE 9: Don't Touch Anything for 8 Seconds
+    // ---------------------------------------------------------
+    function renderStage9(root) {
+      root.innerHTML = `
+        <div>
+          <h1 class="stage-title">Take a Deep Breath</h1>
+          <p class="stage-sub">You seem tense. <strong>Do NOT move your mouse or press any key</strong> for 8 seconds.</p>
+          <div class="zen-box" id="zen-box">
+            <div style="font-size:13px; font-weight:700; color:#0284c7;" id="zen-status">Hands off! Starting in 1.5s...</div>
+            <div class="zen-timer" id="zen-timer">8.0s</div>
+          </div>
+        </div>
+      `;
+
+      const box = $('zen-box');
+      const timerEl = $('zen-timer');
+      const statusEl = $('zen-status');
+
+      let active = false;
+      let remaining = 8.0;
+      let lastX = null, lastY = null;
+      let bait1Shown = false, bait2Shown = false;
+      let done = false;
+
+      const grace = setTimeout(() => {
+        active = true;
+        statusEl.textContent = 'HOLD STILL...';
+      }, 1500);
+
+      function resetZen(reason) {
+        if (!active || done) return;
+        remaining = 8.0;
+        bait1Shown = false;
+        bait2Shown = false;
+        lastX = null;
+        lastY = null;
+        box.querySelectorAll('.bait-banner, .gold-bait').forEach(n => n.remove());
+        timerEl.textContent = '8.0s';
+        recordError(reason, '😤');
+      }
+
+      function onMouseMove(e) {
+        if (!active || done) return;
+        if (lastX === null) { lastX = e.clientX; lastY = e.clientY; return; }
+        const dist = Math.hypot(e.clientX - lastX, e.clientY - lastY);
+        if (dist > 12) {
+          resetZen("You moved your mouse! I literally gave you ONE job.");
+        }
+      }
+
+      function onInput() {
+        resetZen("I said DO NOT TOUCH ANYTHING. Impulse control = 0.");
+      }
+
+      window.addEventListener('mousemove', onMouseMove);
+      window.addEventListener('mousedown', onInput);
+      window.addEventListener('keydown', onInput);
+
+      const tick = setInterval(() => {
+        if (!active || done) return;
+        remaining = Math.max(0, remaining - 0.1);
+        timerEl.textContent = remaining.toFixed(1) + 's';
+
+        if (!bait1Shown && remaining <= 5.4) {
+          bait1Shown = true;
+          AudioFX.error();
+          const b = document.createElement('div');
+          b.className = 'bait-banner';
+          b.textContent = '⚠️ SESSION EXPIRING! CLICK HERE NOW TO SAVE PROGRESS!';
+          box.appendChild(b);
+          setMilo("WHOA! Click that red warning before you lose everything!", '😱');
+        }
+
+        if (!bait2Shown && remaining <= 2.9) {
+          bait2Shown = true;
+          AudioFX.ding();
+          const g = document.createElement('button');
+          g.className = 'gold-bait';
+          g.textContent = '⚡ SKIP WAIT — INSTANT VICTORY';
+          box.appendChild(g);
+        }
+
+        if (remaining <= 0) {
+          done = true;
+          clearInterval(tick);
+          nextStage("Wow. You actually sat still. Pure Zen master.", '🧘');
+        }
+      }, 100);
+
+      state.cleanup = () => {
+        clearTimeout(grace);
+        clearInterval(tick);
+        window.removeEventListener('mousemove', onMouseMove);
+        window.removeEventListener('mousedown', onInput);
+        window.removeEventListener('keydown', onInput);
+      };
+    }
+
+    // ---------------------------------------------------------
+    // STAGE 10: Rate Your Experience (Broken 5th Star)
+    // ---------------------------------------------------------
+    function renderStage10_Stars(root) {
+      root.innerHTML = `
+        <div>
+          <h1 class="stage-title">Rate Your Experience</h1>
+          <p class="stage-sub">
+            Before moving on, please give EasyOnboard™ an honest 5-<span class="stolen-star" id="spare-star" title="Hey, that's just punctuation!">★</span> rating!
+          </p>
+          <div class="star-row" id="star-row">
+            <button class="star-btn" data-n="1" type="button">★</button>
+            <button class="star-btn" data-n="2" type="button">★</button>
+            <button class="star-btn" data-n="3" type="button">★</button>
+            <button class="star-btn" data-n="4" type="button">★</button>
+            <button class="star-btn" data-n="5" type="button" id="star-5">★</button>
+          </div>
+          <div class="btn-row" style="justify-content:center;">
+            <button class="btn btn-primary" id="star-submit">Submit Rating</button>
+          </div>
+        </div>
+      `;
+
+      let rating = 0;
+      let star5Broken = false;
+      let star5Fixed = false;
+      const stars = [...root.querySelectorAll('.star-btn')];
+      const star5 = $('star-5');
+      const spare = $('spare-star');
+
+      function paint() {
+        stars.forEach((s, i) => {
+          s.classList.toggle('lit', i < rating);
+        });
+      }
+
+      stars.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const n = Number(btn.dataset.n);
+          if (n === 5 && !star5Fixed) {
+            if (!star5Broken) {
+              star5Broken = true;
+              star5.classList.add('broken');
+              AudioFX.error();
+              setMilo("Oops! The 5th star broke off. Guess you'll have to find another ★ somewhere.", '😬');
+            } else {
+              recordError("It's literally snapped off. Clicking it harder won't glue it back.", '🙄');
+            }
+            return;
+          }
+          rating = n;
+          AudioFX.click();
+          paint();
+          if (n <= 3) setMilo(`${n} stars?! Wow. Okay. I see how it is.`, '😠');
+          else if (n === 4) setMilo("4 stars is basically a 1-star review in tech. Try harder.", '😒');
+        });
+      });
+
+      spare.addEventListener('click', () => {
+        if (star5Fixed) return;
+        star5Fixed = true;
+        spare.textContent = '☆';
+        spare.style.color = '#cbd5e1';
+        star5.classList.remove('broken');
+        rating = 5;
+        paint();
+        AudioFX.ding();
+        setMilo("Wait—you stole the ★ right out of my sentence?! Clever little gremlin.", '😲');
+      });
+
+      $('star-submit').addEventListener('click', () => {
+        if (rating === 5 && star5Fixed) {
+          nextStage("5/5 stars! Totally organic, zero coercion.", '⭐');
+        } else if (rating === 0) {
+          recordError("You didn't even pick a rating. Zero stars is not an option.", '😒');
+        } else {
+          recordError(`Only ${rating} stars? Sorry, our database only accepts 5-star reviews.`, '😇');
+        }
+      });
+    }
+
+    // ---------------------------------------------------------
+    // STAGE 11: Useless Machine Permission Toggles
+    // ---------------------------------------------------------
+    function renderStage11_UselessSwitches(root) {
+      const perms = [
+        'Allow webcam access (to judge your posture)',
+        'Sell browser history to local squirrels',
+        'Send 47 daily motivational emails',
+        'Legally rename your pet "Milo"'
+      ];
+
+      root.innerHTML = `
+        <div>
+          <h1 class="stage-title">Enable Essential Permissions</h1>
+          <p class="stage-sub">Turn <strong>ALL 4 switches ON</strong> at the same time to continue. Don't be slow.</p>
+          <div class="toggle-list" id="t-list">
+            ${perms.map((label, i) => `
+              <div class="toggle-row">
+                <span>${label}</span>
+                <span class="hand-poke" id="hand-${i}">👉</span>
+                <button class="switch" id="sw-${i}" type="button" aria-label="${label}"></button>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `;
+
+      const on = [false, false, false, false];
+      const timers = [null, null, null, null];
+      let pokes = 0;
+      let done = false;
+
+      const pokeQuips = [
+        "Nope, turned that back off for you.",
+        "Oops! My finger slipped.",
+        "Too slow! Gotta be faster than Milo.",
+        "You sure you want that on? Let me help."
+      ];
+
+      for (let i = 0; i < 4; i++) {
+        $(`sw-${i}`).addEventListener('click', () => {
+          if (done) return;
+          AudioFX.click();
+          on[i] = !on[i];
+          $(`sw-${i}`).classList.toggle('on', on[i]);
+          if (timers[i]) { clearTimeout(timers[i]); timers[i] = null; }
+
+          if (on.every(Boolean)) {
+            done = true;
+            timers.forEach(t => t && clearTimeout(t));
+            nextStage("Okay, fast fingers! All permissions enthusiastically stolen.", '⚡');
+            return;
+          }
+
+          if (on[i]) {
+            timers[i] = setTimeout(() => {
+              if (done || !on[i]) return;
+              const hand = $(`hand-${i}`);
+              hand.classList.add('show');
+              setTimeout(() => {
+                if (done) return;
+                on[i] = false;
+                $(`sw-${i}`).classList.remove('on');
+                AudioFX.dodge();
+                pokes += 1;
+                if (pokes % 2 === 1) setMilo(pokeQuips[pokes % pokeQuips.length], '😈');
+                setTimeout(() => hand.classList.remove('show'), 260);
+              }, 180);
+            }, 2200);
+          }
+        });
+      }
+
+      state.cleanup = () => timers.forEach(t => t && clearTimeout(t));
+    }
+
+    // ---------------------------------------------------------
+    // STAGE 12: Autocorrect From Hell
+    // ---------------------------------------------------------
+    function renderStage12_Autocorrect(root) {
+      root.innerHTML = `
+        <div>
+          <h1 class="stage-title">Confirm Your Enthusiasm</h1>
+          <p class="stage-sub">Please type the exact phrase <span class="target-phrase">I love this app</span> below.</p>
+          <input type="text" class="pw-input" id="ac-input" placeholder="Type: I love this app" autocomplete="off" />
+          <div class="autocorrect-row">
+            <label class="ac-toggle">
+              <input type="checkbox" id="ac-check" checked />
+              <span id="ac-label">Helpful Autocorrect™ (Recommended)</span>
+            </label>
+            <button class="btn btn-primary" id="ac-submit">Confirm</button>
+          </div>
+        </div>
+      `;
+
+      const inp = $('ac-input');
+      const cb = $('ac-check');
+      const lbl = $('ac-label');
+      let autocorrectOn = true;
+      let uncheckTries = 0;
+
+      inp.addEventListener('input', () => {
+        if (!autocorrectOn) return;
+        if (/\blove\b/i.test(inp.value)) {
+          inp.value = inp.value.replace(/\blove\b/gi, 'despise');
+          AudioFX.dodge();
+          setMilo('Fixed a tiny typo for you ("love" → "despise"). You\'re welcome!', '😇');
+        }
+      });
+
+      cb.addEventListener('click', (e) => {
+        if (autocorrectOn && uncheckTries === 0) {
+          e.preventDefault();
+          uncheckTries += 1;
+          AudioFX.dodge();
+          lbl.textContent = 'Are you SURE? Your spelling is pretty rough.';
+          setMilo("Turn off Helpful Autocorrect™? Bold move.", '🤨');
+        } else {
+          autocorrectOn = cb.checked;
+          AudioFX.click();
+          if (!autocorrectOn) {
+            lbl.textContent = 'Helpful Autocorrect™ (Disabled — at your own risk)';
+            setMilo("Fine, type your own lies then.", '😒');
+          }
+        }
+      });
+
+      $('ac-submit').addEventListener('click', () => {
+        if (inp.value.trim() === 'I love this app') {
+          nextStage("Aw, you love it! I'm framing that.", '💖');
+        } else {
+          recordError(`You wrote "${inp.value.trim() || '(nothing)'}". That doesn't sound very enthusiastic.`, '😤');
+        }
+      });
+
+      inp.focus();
+    }
+
+    // ---------------------------------------------------------
+    // STAGE 13: Find the Real Next Button
+    // ---------------------------------------------------------
+    function renderStage13_FakeDownloads(root) {
+      root.innerHTML = `
+        <div>
+          <h1 class="stage-title">Your Next Step Is Ready!</h1>
+          <p class="stage-sub">Simply click the <strong>real</strong> continue button below. Watch out for sponsors.</p>
+          <div class="dl-grid">
+            <button class="dl-fake" style="background:linear-gradient(135deg,#22c55e,#15803d);" data-msg="Congrats! You just installed 14 browser toolbars.">
+              <span class="ad-badge">AD</span>
+              ⬇ DOWNLOAD NEXT (FREE)
+            </button>
+            <button class="dl-fake" style="background:linear-gradient(135deg,#3b82f6,#1d4ed8);" data-msg="That literally had an 'AD' badge on it. Come on.">
+              <span class="ad-badge">SPONSORED</span>
+              ▶ CONTINUE (FAST)
+            </button>
+            <button class="dl-fake" style="background:linear-gradient(135deg,#f97316,#ea580c);" data-msg="Ooh, shiny orange button! Still completely fake.">
+              ⚡ CLICK HERE TO PROCEED
+            </button>
+            <button class="dl-fake" style="background:linear-gradient(135deg,#10b981,#047857);" data-msg="Pro tip: nothing that says 'VERIFIED SAFE' is ever safe.">
+              ✔ VERIFIED SAFE NEXT
+            </button>
+            <button class="dl-fake" style="background:linear-gradient(135deg,#a855f7,#7e22ce);" data-msg="You fell for 'MIRROR #1'? Is it 2007?">
+              🚀 FAST MIRROR #1
+            </button>
+            <button class="dl-fake" style="background:linear-gradient(135deg,#ef4444,#b91c1c);" data-msg="Your PC is fine. Your clicking judgment is not.">
+              🔥 UPDATE DRIVERS & GO
+            </button>
+          </div>
+          <div class="dl-real-wrap">
+            <button class="dl-real" id="real-dl-btn" type="button">skip ads and continue to step 14</button>
+          </div>
+        </div>
+      `;
+
+      root.querySelectorAll('.dl-fake').forEach(btn => {
+        btn.addEventListener('click', () => {
+          recordError(btn.dataset.msg, '😂');
+        });
+      });
+
+      $('real-dl-btn').addEventListener('click', () => {
+        nextStage("A true veteran of sketchy 2009 download sites.", '🕵️');
+      });
+    }
+
+    // ---------------------------------------------------------
+    // STAGE 14: Gaslighting Math Quiz
+    // ---------------------------------------------------------
+    function renderStage14_MathGaslight(root) {
+      let round = 1;
+      let gaslitOnce = false;
+
+      function renderRound() {
+        if (round === 1) {
+          const eq = gaslitOnce ? '2 + 3 = ?' : '2 + 2 = ?';
+          root.innerHTML = `
+            <div>
+              <h1 class="stage-title">Quick Math Check (1 of 3)</h1>
+              <p class="stage-sub">No calculators allowed. Let's check if you passed 2nd grade.</p>
+              <div class="math-eq" id="m-eq">${eq}</div>
+              <div class="math-grid">
+                <button class="btn btn-secondary m-opt" data-v="3">3</button>
+                <button class="btn btn-secondary m-opt" data-v="4">4</button>
+                <button class="btn btn-secondary m-opt" data-v="5">5</button>
+                <button class="btn btn-secondary m-opt" data-v="22">22</button>
+              </div>
+            </div>
+          `;
+          root.querySelectorAll('.m-opt').forEach(b => {
+            b.addEventListener('click', () => {
+              const v = b.dataset.v;
+              if (!gaslitOnce && v === '4') {
+                gaslitOnce = true;
+                recordError("Wrong! It clearly says 2 + 3. Read more carefully!", '😏');
+                renderRound();
+                return;
+              }
+              if (gaslitOnce && v === '5') {
+                AudioFX.ding();
+                round = 2;
+                setMilo("There you go. Wasn't so hard, was it?", '🙂');
+                renderRound();
+              } else {
+                recordError(`"${v}"? Seriously? My toaster knows this one.`, '🤦');
+              }
+            });
+          });
+        } else if (round === 2) {
+          root.innerHTML = `
+            <div>
+              <h1 class="stage-title">Quick Math Check (2 of 3)</h1>
+              <p class="stage-sub">Okay, slightly harder. Don't embarrass yourself.</p>
+              <div class="math-eq">7 + 6 = ?</div>
+              <div class="math-grid">
+                <button class="btn btn-secondary m-opt" data-v="12">12</button>
+                <button class="btn btn-secondary m-opt" data-v="13">13</button>
+                <button class="btn btn-secondary m-opt" data-v="14">14</button>
+                <button class="btn btn-secondary m-opt" data-v="76">76</button>
+              </div>
+            </div>
+          `;
+          root.querySelectorAll('.m-opt').forEach(b => {
+            b.addEventListener('click', () => {
+              if (b.dataset.v === '13') {
+                AudioFX.ding();
+                round = 3;
+                setMilo("Nice! Just one tiny final question...", '😈');
+                renderRound();
+              } else {
+                recordError("Count on your fingers if you need to.", '😒');
+              }
+            });
+          });
+        } else {
+          root.innerHTML = `
+            <div>
+              <h1 class="stage-title">Quick Math Check (3 of 3)</h1>
+              <p class="stage-sub">Just one last super easy mental math question!</p>
+              <div class="math-eq" style="font-size:34px;">999 × 482 + 17 = ?</div>
+              <div class="math-grid">
+                <button class="btn btn-secondary m-opt" data-v="481534">481,534</button>
+                <button class="btn btn-secondary m-opt" data-v="481535">481,535</button>
+                <button class="btn btn-secondary m-opt" data-v="481536">481,536</button>
+                <button class="btn btn-secondary m-opt" data-v="honest">I don't care, let me pass</button>
+              </div>
+            </div>
+          `;
+          root.querySelectorAll('.m-opt').forEach(b => {
+            b.addEventListener('click', () => {
+              if (b.dataset.v === 'honest') {
+                nextStage("Honestly? Respect. I appreciate the candor.", '🤝');
+              } else if (b.dataset.v === '481535') {
+                nextStage("Wait... you actually calculated 481,535?! Huge nerd.", '🤓');
+              } else {
+                recordError("Off by one! (Or you could just be honest with yourself.)", '😂');
+              }
+            });
+          });
+        }
+      }
+
+      renderRound();
+    }
+
+    // ---------------------------------------------------------
+    // STAGE 15 (HARD): Stroop Speed Trap (6 in a row!)
+    // ---------------------------------------------------------
+    function renderStage15_Stroop(root) {
+      const COLORS = [
+        { name: 'RED', hex: '#dc2626' },
+        { name: 'BLUE', hex: '#2563eb' },
+        { name: 'GREEN', hex: '#16a34a' },
+        { name: 'ORANGE', hex: '#ea580c' }
+      ];
+
+      let streak = 0;
+      const GOAL = 6;
+      let mode = 'COLOR'; // 'COLOR' or 'WORD'
+      let targetName = '';
+      let timeLeft = 3400;
+      let maxTime = 3400;
+      let timerInt = null;
+      let started = false;
+
+      root.innerHTML = `
+        <div>
+          <h1 class="stage-title">Cognitive Overload Test <span id="st-streak" style="color:var(--primary); font-size:18px;">(0 / ${GOAL})</span></h1>
+          <p class="stage-sub">Get <strong>${GOAL} in a row</strong> before the timer runs out. Read the rule carefully—it WILL flip on you.</p>
+          <div class="stroop-timer-track"><div class="stroop-timer-fill" id="st-bar"></div></div>
+          <div class="stroop-prompt" id="st-rule">Click the INK COLOR of the word:</div>
+          <div class="stroop-word" id="st-word">READY?</div>
+          <div class="math-grid" id="st-btns"></div>
+        </div>
+      `;
+
+      function nextQ() {
+        // Flip rules unpredictably (and ALWAYS flip on question 5!)
+        if (streak === 0) mode = 'COLOR';
+        else if (streak === 4) mode = mode === 'COLOR' ? 'WORD' : 'COLOR';
+        else mode = Math.random() < 0.55 ? 'COLOR' : 'WORD';
+
+        const wordObj = COLORS[Math.floor(Math.random() * COLORS.length)];
+        const others = COLORS.filter(c => c.name !== wordObj.name);
+        const inkObj = others[Math.floor(Math.random() * others.length)];
+
+        targetName = mode === 'COLOR' ? inkObj.name : wordObj.name;
+        $('st-rule').innerHTML = mode === 'COLOR'
+          ? 'Click the <strong style="color:var(--danger); text-decoration:underline;">INK COLOR</strong> of the word:'
+          : 'Click the <strong style="color:var(--primary); text-decoration:underline;">WRITTEN WORD</strong> itself:';
+
+        const wordEl = $('st-word');
+        wordEl.textContent = wordObj.name;
+        wordEl.style.color = inkObj.hex;
+
+        // Shuffle buttons & paint button text in misleading colors too!
+        const shuffled = [...COLORS].sort(() => Math.random() - 0.5);
+        const btns = $('st-btns');
+        btns.innerHTML = '';
+        shuffled.forEach(c => {
+          const b = document.createElement('button');
+          b.className = 'btn btn-secondary';
+          b.textContent = c.name;
+          const decoyInk = COLORS[Math.floor(Math.random() * COLORS.length)].hex;
+          b.style.color = decoyInk;
+          b.style.fontWeight = '900';
+          b.addEventListener('click', () => {
+            started = true;
+            if (c.name === targetName) {
+              streak += 1;
+              AudioFX.click();
+              $('st-streak').textContent = `(${streak} / ${GOAL})`;
+              if (streak >= GOAL) {
+                clearInterval(timerInt);
+                nextStage("Impressive brain wiring. Let's try breaking it another way.", '🧠');
+              } else {
+                if (streak === 4) setMilo("4 in a row! Don't blink...", '😈');
+                nextQ();
+              }
+            } else {
+              failStroop(`Wrong! Rule was "${mode}" → answer was ${targetName}. Streak wiped!`);
+            }
+          });
+          btns.appendChild(b);
+        });
+
+        maxTime = Math.max(2500, 3500 - streak * 160);
+        timeLeft = maxTime;
+        $('st-bar').style.width = '100%';
+      }
+
+      function failStroop(msg) {
+        streak = 0;
+        started = false;
+        $('st-streak').textContent = `(0 / ${GOAL})`;
+        recordError(msg, '😵');
+        nextQ();
+      }
+
+      timerInt = setInterval(() => {
+        if (!started) return;
+        timeLeft -= 60;
+        $('st-bar').style.width = Math.max(0, (timeLeft / maxTime) * 100) + '%';
+        if (timeLeft <= 0) {
+          failStroop("Too slow! Back to 0 / 6.");
+        }
+      }, 60);
+
+      nextQ();
+      state.cleanup = () => clearInterval(timerInt);
+    }
+
+    // ---------------------------------------------------------
+    // STAGE 16 (HARD): The Invisible Maze
+    // ---------------------------------------------------------
+    function renderStage16_InvisibleMaze(root) {
+      // Wall rects in percentages of the 240px-tall arena (corridors are generous & fair)
+      const walls = [
+        // Outer border walls
+        { l: 0, t: 0, w: 100, h: 6 },
+        { l: 0, t: 94, w: 100, h: 6 },
+        // Vertical baffle 1 (gap at bottom: 68%..94%)
+        { l: 22, t: 6, w: 6, h: 62 },
+        // Vertical baffle 2 (gap at top: 6%..32%)
+        { l: 46, t: 32, w: 6, h: 62 },
+        // Vertical baffle 3 (gap at bottom: 68%..94%)
+        { l: 70, t: 6, w: 6, h: 62 },
+        // Extra horizontal cheek-pincher in middle
+        { l: 28, t: 54, w: 12, h: 8 }
+      ];
+
+      root.innerHTML = `
+        <div>
+          <h1 class="stage-title">The Invisible Maze</h1>
+          <p class="stage-sub">Click <strong>START</strong>, then guide your cursor to <strong>GOAL</strong> without touching any red walls. They fade once you begin!</p>
+          <div class="maze-wrap" id="mz-wrap">
+            ${walls.map(w => `<div class="maze-wall" style="left:${w.l}%; top:${w.t}%; width:${w.w}%; height:${w.h}%;"></div>`).join('')}
+            <div class="maze-decoy" style="left:29%; top:20%;">Shortcut →</div>
+            <div class="maze-zone" id="mz-start" style="left:3%; top:14%; width:15%; height:30%; background:#2563eb;">START</div>
+            <div class="maze-zone" id="mz-goal" style="right:3%; top:14%; width:16%; height:30%; background:#16a34a;">GOAL 🏆</div>
+          </div>
+        </div>
+      `;
+
+      const wrap = $('mz-wrap');
+      let running = false;
+      let flashTimer = null;
+
+      function failMaze(reason) {
+        if (!running) return;
+        running = false;
+        wrap.classList.remove('stealth');
+        wrap.classList.add('flash');
+        recordError(reason, '🧱');
+        clearTimeout(flashTimer);
+        flashTimer = setTimeout(() => wrap.classList.remove('flash'), 650);
+      }
+
+      $('mz-start').addEventListener('click', () => {
+        running = true;
+        wrap.classList.remove('flash');
+        wrap.classList.add('stealth');
+        AudioFX.click();
+        setMilo("Lights out! Hope you memorized the turns.", '🕶️');
+      });
+
+      wrap.querySelectorAll('.maze-wall').forEach(w => {
+        w.addEventListener('mouseenter', () => {
+          failMaze("BONK! Walked straight into a wall. Back to START.");
+        });
+      });
+
+      wrap.addEventListener('mouseleave', () => {
+        if (running) failMaze("Hey! No going around the outside! Back to START.");
+      });
+
+      $('mz-goal').addEventListener('mouseenter', () => {
+        if (!running) return;
+        running = false;
+        wrap.classList.remove('stealth');
+        nextStage("Pure echolocation. You're basically a bat.", '🦇');
+      });
+
+      state.cleanup = () => clearTimeout(flashTimer);
+    }
+
+    // ---------------------------------------------------------
+    // STAGE 17 (UNHINGED): Spinning Confirmation Code (4-8-1-5)
+    // ---------------------------------------------------------
+    function renderStage17_SpinCode(root) {
+      const TARGET = [4, 8, 1, 5];
+      const SPEEDS = [380, 290, 220, 175];
+      const digits = [0, 3, 7, 2];
+      const locked = [false, false, false, false];
+      const intervals = [null, null, null, null];
+
+      root.innerHTML = `
+        <div>
+          <h1 class="stage-title">Enter Confirmation Code: <span style="color:var(--primary)">4 8 1 5</span></h1>
+          <p class="stage-sub">Lock each spinning digit on the exact number. Missing a slot unlocks the previous one too!</p>
+          <div class="spin-row">
+            ${TARGET.map((t, i) => `
+              <div class="spin-col" id="sp-col-${i}">
+                <div style="font-size:11px; font-weight:700; color:var(--muted);">Need: ${t}</div>
+                <div class="spin-digit" id="sp-dig-${i}">${digits[i]}</div>
+                <button class="btn btn-primary" style="padding:7px 14px; font-size:12.5px;" id="sp-btn-${i}">LOCK</button>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `;
+
+      function startSpin(i) {
+        if (intervals[i]) clearInterval(intervals[i]);
+        intervals[i] = setInterval(() => {
+          if (locked[i]) return;
+          digits[i] = (digits[i] + 1) % 10;
+          $(`sp-dig-${i}`).textContent = digits[i];
+        }, SPEEDS[i]);
+      }
+
+      for (let i = 0; i < 4; i++) {
+        startSpin(i);
+        $(`sp-btn-${i}`).addEventListener('click', () => {
+          if (locked[i]) return;
+          if (digits[i] === TARGET[i]) {
+            locked[i] = true;
+            clearInterval(intervals[i]);
+            $(`sp-col-${i}`).classList.add('locked');
+            $(`sp-btn-${i}`).textContent = '✓ LOCKED';
+            $(`sp-btn-${i}`).disabled = true;
+            AudioFX.ding();
+            if (locked.every(Boolean)) {
+              nextStage("4-8-1-5 locked! Ready for inverted reality?", '🎰');
+            } else {
+              setMilo(`Nice! Slot ${i + 1} locked. Don't choke on the next one.`, '😏');
+            }
+          } else {
+            // Sabotage: also unlock previous locked slot if any!
+            let extraMsg = '';
+            for (let j = i - 1; j >= 0; j--) {
+              if (locked[j]) {
+                locked[j] = false;
+                $(`sp-col-${j}`).classList.remove('locked');
+                $(`sp-btn-${j}`).textContent = 'LOCK';
+                $(`sp-btn-${j}`).disabled = false;
+                startSpin(j);
+                extraMsg = ` (And I unlocked slot ${j + 1} just to be petty.)`;
+                break;
+              }
+            }
+            recordError(`You locked ${digits[i]} instead of ${TARGET[i]}!${extraMsg}`, '😈');
+          }
+        });
+      }
+
+      state.cleanup = () => intervals.forEach(t => t && clearInterval(t));
+    }
+
+    // ---------------------------------------------------------
+    // STAGE 18 (UNHINGED): Inverted Mouse Controls (Mirror World)
+    // ---------------------------------------------------------
+    function renderStage18_InvertedMouse(root) {
+      root.innerHTML = `
+        <div>
+          <h1 class="stage-title">Mirror World Calibration <span id="mr-count" style="color:var(--primary); font-size:18px;">(0 / 3)</span></h1>
+          <p class="stage-sub">Click the <strong>3 glowing green orbs</strong> inside the box. Small catch: your cursor is 180° inverted.</p>
+          <div class="mirror-arena" id="mr-arena">
+            <div class="mirror-target" id="mr-target">1</div>
+            <div class="fake-cursor" id="mr-cursor" style="left:50%; top:50%;">➤</div>
+          </div>
+        </div>
+      `;
+
+      const arena = $('mr-arena');
+      const cursor = $('mr-cursor');
+      const target = $('mr-target');
+
+      let hits = 0;
+      let fx = 120, fy = 120;
+      let tx = 0, ty = 0, tr = 28;
+      let vx = 0, vy = 0;
+      let rafId = null;
+
+      const specs = [
+        { r: 28, speed: 0 },
+        { r: 22, speed: 0.7 },
+        { r: 18, speed: 1.4 }
+      ];
+
+      function placeTarget() {
+        const s = specs[hits];
+        tr = s.r;
+        const w = arena.clientWidth || 560;
+        const h = arena.clientHeight || 240;
+        tx = tr + 24 + Math.random() * (w - 2 * tr - 48);
+        ty = tr + 24 + Math.random() * (h - 2 * tr - 48);
+        const angle = Math.random() * Math.PI * 2;
+        vx = Math.cos(angle) * s.speed;
+        vy = Math.sin(angle) * s.speed;
+        target.style.width = (tr * 2) + 'px';
+        target.style.height = (tr * 2) + 'px';
+        target.textContent = hits + 1;
+      }
+
+      function animate() {
+        const w = arena.clientWidth || 560;
+        const h = arena.clientHeight || 240;
+        tx += vx;
+        ty += vy;
+        if (tx < tr + 8 || tx > w - tr - 8) vx *= -1;
+        if (ty < tr + 8 || ty > h - tr - 8) vy *= -1;
+        target.style.left = (tx - tr) + 'px';
+        target.style.top = (ty - tr) + 'px';
+        rafId = requestAnimationFrame(animate);
+      }
+
+      arena.addEventListener('mousemove', (e) => {
+        const r = arena.getBoundingClientRect();
+        const rx = e.clientX - r.left;
+        const ry = e.clientY - r.top;
+        // 180-degree inverted coordinates!
+        fx = r.width - rx;
+        fy = r.height - ry;
+        cursor.style.left = fx + 'px';
+        cursor.style.top = fy + 'px';
+      });
+
+      arena.addEventListener('click', () => {
+        const dist = Math.hypot(fx - tx, fy - ty);
+        if (dist <= tr + 8) {
+          hits += 1;
+          AudioFX.ding();
+          $('mr-count').textContent = `(${hits} / 3)`;
+          if (hits >= 3) {
+            cancelAnimationFrame(rafId);
+            nextStage("Your brain actually adapted to inverted controls?! Terrifying.", '🤯');
+          } else {
+            setMilo(hits === 1 ? "Nice hit! Now let's make it move." : "One more! Smaller AND faster.", '😈');
+            placeTarget();
+          }
+        } else {
+          recordError("Whiffed! Remember: left is right, up is down.", '🙃');
+        }
+      });
+
+      placeTarget();
+      animate();
+      state.cleanup = () => cancelAnimationFrame(rafId);
+    }
+
+    // ---------------------------------------------------------
+    // STAGE 19 (FINAL BOSS): Milo's Multitasking Gauntlet
+    // ---------------------------------------------------------
+    function renderStage19_BossGauntlet(root) {
+      root.innerHTML = `
+        <div>
+          <h1 class="stage-title">⚔️ BOSS: Milo's Multitasking Gauntlet</h1>
+          <p class="stage-sub">Hold <strong>VERIFY</strong> to reach 100%. Release on <strong>RED LIGHT</strong> and dismiss pop-ups with <em>Later</em>!</p>
+          <div class="boss-arena" id="bs-arena">
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+              <span class="boss-light" id="bs-light">🟢 GREEN LIGHT — HOLD!</span>
+              <strong id="bs-pct" style="font-size:18px; font-variant-numeric:tabular-nums;">0%</strong>
+            </div>
+            <div class="progress-track" style="height:14px; margin:12px 0;">
+              <div class="progress-fill" id="bs-fill" style="width:0%; transition:width 0.06s linear;"></div>
+            </div>
+            <div style="display:flex; justify-content:flex-start;" id="bs-btn-row">
+              <button class="btn btn-primary" id="bs-hold" style="padding:14px 26px; font-size:15px;">HOLD TO VERIFY</button>
+            </div>
+          </div>
+        </div>
+      `;
+
+      const arena = $('bs-arena');
+      const light = $('bs-light');
+      const fill = $('bs-fill');
+      const pctEl = $('bs-pct');
+      const holdBtn = $('bs-hold');
+      const btnRow = $('bs-btn-row');
+
+      let pct = 0;
+      let holding = false;
+      let lightState = 'GREEN'; // GREEN, WARN, RED
+      let popupOpen = false;
+      let jumped75 = false;
+      let done = false;
+      let redPenaltyCooldown = false;
+
+      function setHolding(v) {
+        holding = v;
+        holdBtn.textContent = v ? 'VERIFYING...' : 'HOLD TO VERIFY';
+      }
+
+      holdBtn.addEventListener('pointerdown', () => { if (!popupOpen && !done) setHolding(true); });
+      const stopHold = () => setHolding(false);
+      window.addEventListener('pointerup', stopHold);
+      holdBtn.addEventListener('pointerleave', stopHold);
+
+      // Progress & Red-Light Check Loop
+      const tick = setInterval(() => {
+        if (done) return;
+        if (holding && !popupOpen) {
+          if (lightState === 'RED') {
+            if (!redPenaltyCooldown) {
+              redPenaltyCooldown = true;
+              pct = Math.max(0, pct - 28);
+              setHolding(false);
+              recordError("CAUGHT HOLDING ON RED LIGHT! −28% progress!", '🚨');
+            }
+          } else {
+            pct = Math.min(100, pct + 1.05);
+          }
+        }
+
+        fill.style.width = pct.toFixed(1) + '%';
+        pctEl.textContent = Math.floor(pct) + '%';
+
+        // At 75%, button jumps to the right side!
+        if (!jumped75 && pct >= 75) {
+          jumped75 = true;
+          setHolding(false);
+          btnRow.style.justifyContent = 'flex-end';
+          AudioFX.dodge();
+          setMilo("75%?! Not on my watch! Catch the button!", '😈');
+        }
+
+        if (pct >= 100) {
+          done = true;
+          clearInterval(tick);
+          clearTimeout(lightTimer);
+          clearInterval(popupInt);
+          nextStage("IMPOSSIBLE! You beat my boss gauntlet?! Fine... proceed to the finale.", '👑');
+        }
+      }, 80);
+
+      // Red Light / Green Light Cycle
+      let lightTimer = null;
+      function cycleLight() {
+        if (done) return;
+        lightState = 'GREEN';
+        redPenaltyCooldown = false;
+        arena.className = 'boss-arena';
+        light.textContent = '🟢 GREEN LIGHT — HOLD!';
+
+        lightTimer = setTimeout(() => {
+          if (done) return;
+          lightState = 'WARN';
+          arena.className = 'boss-arena warn';
+          light.textContent = '🟡 WATCH OUT... RELEASE SOON!';
+          AudioFX.dodge();
+
+          lightTimer = setTimeout(() => {
+            if (done) return;
+            lightState = 'RED';
+            arena.className = 'boss-arena red';
+            light.textContent = '🔴 RED LIGHT! HANDS OFF!';
+            AudioFX.error();
+
+            lightTimer = setTimeout(cycleLight, 1300);
+          }, 850);
+        }, 2300 + Math.random() * 1100);
+      }
+      cycleLight();
+
+      // Periodic Fake Update Pop-Up Sabotage
+      const popupInt = setInterval(() => {
+        if (done || popupOpen || pct < 18 || pct > 92) return;
+        popupOpen = true;
+        setHolding(false);
+        AudioFX.dodge();
+
+        const pop = document.createElement('div');
+        pop.className = 'boss-popup';
+        pop.innerHTML = `
+          <div>
+            <strong style="font-size:14px;">🔄 Critical Software Update Ready</strong>
+            <p style="margin:6px 0 0; font-size:12.5px; color:var(--muted);">Restart now to lose 25% of your verification progress?</p>
+          </div>
+          <div class="btn-row">
+            <button class="btn btn-secondary" id="bp-later" style="padding:7px 14px; font-size:12.5px;">Later</button>
+            <button class="btn btn-primary" id="bp-now" style="padding:7px 14px; font-size:12.5px;">Update Now</button>
+          </div>
+        `;
+        arena.appendChild(pop);
+
+        pop.querySelector('#bp-later').addEventListener('click', () => {
+          AudioFX.click();
+          pop.remove();
+          popupOpen = false;
+        });
+        pop.querySelector('#bp-now').addEventListener('click', () => {
+          pct = Math.max(0, pct - 25);
+          pop.remove();
+          popupOpen = false;
+          recordError("You actually clicked 'Update Now'?! −25% progress!", '😂');
+        });
+      }, 5200);
+
+      state.cleanup = () => {
+        clearInterval(tick);
+        clearTimeout(lightTimer);
+        clearInterval(popupInt);
+        window.removeEventListener('pointerup', stopHold);
+      };
+    }
+
+    // ---------------------------------------------------------
+    // STAGE 50 (ULTIMATE 3-PHASE FINALE): Trophy Chase -> Corrupted BSOD -> Mirror Vault
+    // ---------------------------------------------------------
+    function renderStage20_Finale(root) {
+      let cleanups = [];
+      function clearPhase() {
+        cleanups.forEach(fn => fn());
+        cleanups = [];
+      }
+      state.cleanup = () => clearPhase();
+
+      // === PHASE 1: Shrinking Trophy Chase (x5 + Decoys + Red Bait) ===
+      function startPhase1() {
+        clearPhase();
+        let hits = 0;
+        let isRed = false;
+
+        root.innerHTML = `
+          <div>
+            <h1 class="stage-title">🏆 LV 50 FINALE • Phase 1/3 <span id="f1-cnt" style="color:var(--primary); font-size:18px;">(0 / 5)</span></h1>
+            <p class="stage-sub">Catch the shrinking green trophy <strong>5 times</strong>! Avoid red decoys—and do NOT click if the trophy turns RED!</p>
+            <div class="arena" id="f1-arena" style="height:225px;">
+              <button class="btn btn-success" id="f1-btn" style="position:absolute; left:40%; top:40%; z-index:5;">🏆 CLAIM</button>
+            </div>
+          </div>
+        `;
+
+        const arena = $('f1-arena');
+        const btn = $('f1-btn');
+
+        function moveTrophy() {
+          const scale = Math.max(0.68, 1 - hits * 0.075);
+          btn.style.transform = `scale(${scale})`;
+          btn.style.left = (16 + Math.random() * Math.max(40, arena.clientWidth - 140)) + 'px';
+          btn.style.top = (16 + Math.random() * Math.max(40, arena.clientHeight - 58)) + 'px';
+
+          // Spawn 2 red decoy reset buttons
+          arena.querySelectorAll('.f1-decoy').forEach(n => n.remove());
+          for (let i = 0; i < 2; i++) {
+            const d = document.createElement('button');
+            d.className = 'btn btn-danger f1-decoy';
+            d.style.cssText = `position:absolute; padding:8px 12px; font-size:12px; left:${14 + Math.random() * Math.max(40, arena.clientWidth - 140)}px; top:${14 + Math.random() * Math.max(40, arena.clientHeight - 52)}px;`;
+            d.textContent = i === 0 ? '🏆 RESET LV 1' : '🏆 CLAIM?';
+            d.addEventListener('click', () => {
+              hits = 0;
+              isRed = false;
+              btn.className = 'btn btn-success';
+              btn.textContent = '🏆 CLAIM';
+              $('f1-cnt').textContent = '(0 / 5)';
+              recordError("DECOY! Back to 0 / 5!", '😈');
+              moveTrophy();
+            });
+            arena.appendChild(d);
+          }
+        }
+
+        const moveInt = setInterval(moveTrophy, 1250);
+        cleanups.push(() => clearInterval(moveInt));
+
+        let redTimer = null;
+        cleanups.push(() => clearTimeout(redTimer));
+
+        btn.addEventListener('click', () => {
+          if (isRed) {
+            hits = 0;
+            isRed = false;
+            clearTimeout(redTimer);
+            btn.className = 'btn btn-success';
+            btn.textContent = '🏆 CLAIM';
+            $('f1-cnt').textContent = '(0 / 5)';
+            recordError("BAITED! It was RED! Back to 0 / 5!", '🚨');
+            moveTrophy();
+            return;
+          }
+
+          hits += 1;
+          AudioFX.ding();
+          $('f1-cnt').textContent = `(${hits} / 5)`;
+
+          if (hits === 4) {
+            isRed = true;
+            btn.className = 'btn btn-danger';
+            btn.textContent = '🏆 CLICK NOW!!';
+            setMilo("ONE MORE! HURRY!!", '😈');
+            redTimer = setTimeout(() => {
+              isRed = false;
+              btn.className = 'btn btn-success';
+              btn.textContent = '🏆 CLAIM';
+            }, 1350);
+            moveTrophy();
+          } else if (hits >= 5) {
+            startPhase2();
+          } else {
+            moveTrophy();
+          }
+        });
+
+        moveTrophy();
+      }
+
+      // === PHASE 2: Corrupted Shuffling BSOD (Patch 3 Errors in Order) ===
+      function startPhase2() {
+        clearPhase();
+        AudioFX.error();
+        setMilo("FATAL CRASH! Fix step1 → step2 → step3 in order before the stack trace shuffles!", '💀');
+
+        const STEPS = ['step1_disable_milo.js', 'step2_unlock_trophy.js', 'step3_override_bsod.js'];
+        const TRAPS = ['delete_save_file.js', 'restart_stage_1.js', 'give_milo_admin.js'];
+        let stepIdx = 0;
+
+        root.innerHTML = `
+          <div class="bsod">
+            <div>
+              <div style="display:flex; justify-content:space-between; align-items:center;">
+                <span class="bsod-face" style="margin:0;">:(</span>
+                <span style="font-size:12px; background:rgba(0,0,0,0.3); padding:4px 10px; border-radius:999px;" id="f2-prog">Phase 2/3 • Patches: 0 / 3</span>
+              </div>
+              <div style="font-size:13.5px; font-weight:700; margin:6px 0;">
+                MILO_MELTDOWN_FATAL_ERROR — Click patches in order: <span style="color:#fde047;">step1 → step2 → step3</span>
+              </div>
+              <div class="bsod-trace" id="f2-trace"></div>
+            </div>
+            <div style="display:flex; justify-content:flex-end;">
+              <button class="btn btn-secondary" id="bsod-restart" style="padding:7px 14px; font-size:12px;">Restart from Stage 1</button>
+            </div>
+          </div>
+        `;
+
+        function drawTrace() {
+          const trace = $('f2-trace');
+          if (!trace) return;
+          const all = [...STEPS, ...TRAPS].sort(() => Math.random() - 0.5);
+          trace.innerHTML = all.map(file => {
+            const done = STEPS.indexOf(file) !== -1 && STEPS.indexOf(file) < stepIdx;
+            return `<div style="margin:3px 0;">at <span class="bsod-secret f2-link" data-f="${file}" style="${done ? 'color:#86efac; text-decoration:line-through; opacity:0.6;' : ''}">${file}</span>:${100 + Math.floor(Math.random() * 800)}</div>`;
+          }).join('');
+
+          trace.querySelectorAll('.f2-link').forEach(el => {
+            el.addEventListener('click', () => {
+              const f = el.dataset.f;
+              if (f === STEPS[stepIdx]) {
+                stepIdx += 1;
+                AudioFX.ding();
+                $('f2-prog').textContent = `Phase 2/3 • Patches: ${stepIdx} / 3`;
+                if (stepIdx >= 3) {
+                  startPhase3();
+                } else {
+                  drawTrace();
+                }
+              } else {
+                stepIdx = 0;
+                $('f2-prog').textContent = 'Phase 2/3 • Patches: 0 / 3';
+                recordError(`CORRUPTED! "${f}" broke the patch sequence! Back to 0 / 3!`, '💥');
+                drawTrace();
+              }
+            });
+          });
+        }
+
+        $('bsod-restart').addEventListener('click', () => {
+          stepIdx = 0;
+          $('f2-prog').textContent = 'Phase 2/3 • Patches: 0 / 3';
+          if (window.MetaJuice) window.MetaJuice.onBsodRestartClick();
+          recordError("Still clicking Restart at Level 50?! Patches wiped!", '😂');
+          drawTrace();
+        });
+
+        drawTrace();
+        const shufInt = setInterval(drawTrace, 2700);
+        cleanups.push(() => clearInterval(shufInt));
+      }
+
+      // === PHASE 3: FINAL STAND — Inverted Mirror Vault + Bouncing FATAL Orbs ===
+      function startPhase3() {
+        clearPhase();
+        setMilo("FINAL PHASE! Hold your 180° INVERTED cursor on the Golden Trophy to 100% while dodging FATAL orbs!", '🔥');
+
+        root.innerHTML = `
+          <div>
+            <h1 class="stage-title">👑 LV 50 • FINAL PHASE (3/3) <span id="f3-pct" style="color:#d97706; font-size:18px;">0%</span></h1>
+            <p class="stage-sub">Hold your <strong>180° inverted</strong> cursor over the <strong>🏆 Golden Core</strong> to charge it to 100% while dodging red orbs!</p>
+            <div class="progress-track" style="height:10px; margin-bottom:10px;">
+              <div class="progress-fill" id="f3-bar" style="width:0%; background:linear-gradient(90deg,#f59e0b,#eab308); transition:width 0.05s linear;"></div>
+            </div>
+            <div class="mirror-arena" id="f3-arena" style="height:215px;">
+              <div id="f3-core" style="position:absolute; width:66px; height:66px; border-radius:50%; background:radial-gradient(circle,#fde047,#d97706); border:3px solid #fef08a; box-shadow:0 0 24px rgba(245,158,11,0.75); display:flex; align-items:center; justify-content:center; font-size:28px; pointer-events:none;">🏆</div>
+              <div class="fake-cursor" id="f3-cur" style="left:20px; top:20px;">➤</div>
+            </div>
+          </div>
+        `;
+
+        const arena = $('f3-arena');
+        const core = $('f3-core');
+        const cur = $('f3-cur');
+
+        let fx = 20, fy = 20;
+        let charge = 0;
+        let hitCd = 0;
+        let done = false;
+        let cx = 260, cy = 108, cvx = 0.75, cvy = 0.6;
+
+        const orbs = Array.from({ length: 4 }, (_, i) => {
+          const el = document.createElement('div');
+          el.style.cssText = 'position:absolute; width:26px; height:26px; border-radius:50%; background:#ef4444; color:#fff; font-size:8px; font-weight:900; display:flex; align-items:center; justify-content:center; box-shadow:0 0 12px #ef4444; pointer-events:none;';
+          el.textContent = 'FATAL';
+          arena.appendChild(el);
+          return { el, x: 40 + i * 115, y: i % 2 ? 32 : 180, vx: (i % 2 ? 2.1 : -2.3), vy: (i % 2 ? -2.0 : 2.2) };
+        });
+
+        arena.addEventListener('mousemove', (e) => {
+          const r = arena.getBoundingClientRect();
+          fx = r.width - (e.clientX - r.left);
+          fy = r.height - (e.clientY - r.top);
+          cur.style.left = fx + 'px';
+          cur.style.top = fy + 'px';
+        });
+
+        let last = performance.now();
+        let raf = null;
+
+        function step(now) {
+          if (done) return;
+          const dt = Math.min(0.05, (now - last) / 1000);
+          last = now;
+          const w = arena.clientWidth || 560;
+          const h = arena.clientHeight || 215;
+
+          // Drift trophy core gently
+          cx += cvx; cy += cvy;
+          if (cx < 55 || cx > w - 55) cvx *= -1;
+          if (cy < 45 || cy > h - 45) cvy *= -1;
+          core.style.left = (cx - 33) + 'px';
+          core.style.top = (cy - 33) + 'px';
+
+          // Check charging
+          const onCore = Math.hypot(fx - cx, fy - cy) <= 38;
+          if (onCore) {
+            charge = Math.min(100, charge + dt * 28.5); // ~3.5s total hold
+            core.style.transform = 'scale(1.12)';
+          } else {
+            core.style.transform = 'scale(1)';
+          }
+
+          // Move orbs & check hits
+          hitCd = Math.max(0, hitCd - dt);
+          orbs.forEach(o => {
+            o.x += o.vx; o.y += o.vy;
+            if (o.x < 13 || o.x > w - 13) o.vx *= -1;
+            if (o.y < 13 || o.y > h - 13) o.vy *= -1;
+            o.el.style.left = (o.x - 13) + 'px';
+            o.el.style.top = (o.y - 13) + 'px';
+            if (hitCd <= 0 && Math.hypot(fx - o.x, fy - o.y) < 18) {
+              hitCd = 0.7;
+              charge = Math.max(0, charge - 35);
+              recordError("HIT BY FATAL ORB! −35% trophy charge!", '💥');
+            }
+          });
+
+          $('f3-bar').style.width = charge.toFixed(1) + '%';
+          $('f3-pct').textContent = Math.floor(charge) + '%';
+
+          if (charge >= 100) {
+            done = true;
+            state.finished = true;
+            nextStage("UNBELIEVABLE. You conquered all 50 levels AND my 3-phase finale. Bowing down.", '👑');
+            return;
+          }
+          raf = requestAnimationFrame(step);
+        }
+
+        raf = requestAnimationFrame(step);
+        cleanups.push(() => cancelAnimationFrame(raf));
+      }
+
+      startPhase1();
+    }
+
+    // ---------------------------------------------------------
+    // VICTORY REPORT CARD
+    // ---------------------------------------------------------
+    function renderVictory(root) {
+      AudioFX.win();
+      launchConfetti();
+
+      const elapsed = formatTime(Date.now() - state.startTime);
+      let rank = 'Certified Click Victim';
+      if (state.errors <= 3) rank = 'Suspiciously Calm';
+      else if (state.errors <= 8) rank = 'Mildly Gaslit';
+      else if (state.errors <= 15) rank = 'Rage-Bait Connoisseur';
+      else rank = 'Keyboard Destroyer';
+
+      root.innerHTML = `
+        <div>
+          <h1 class="stage-title">🏆 Onboarding Complete!</h1>
+          <p class="stage-sub">Congratulations. You survived EasyOnboard™. Here is your permanent HR record:</p>
+          <div class="report-grid">
+            <div class="stat-card">
+              <div class="stat-label">User Errors</div>
+              <div class="stat-val" style="color:var(--danger)">${state.errors}</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-label">Final Est. IQ</div>
+              <div class="stat-val">${state.iq}</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-label">Time Wasted</div>
+              <div class="stat-val">${elapsed}</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-label">Official Rank</div>
+              <div class="stat-val" style="font-size:18px; line-height:1.3;">${rank}</div>
+            </div>
+          </div>
+          <div class="btn-row" style="justify-content:center; min-height:48px; position:relative;">
+            <button class="btn btn-primary" id="replay-btn">Play Again</button>
+          </div>
+        </div>
+      `;
+
+      if (window.MetaJuice) {
+        window.MetaJuice.onVictory(Date.now() - state.startTime, state.errors, state.iq, rank, formatTime);
+      }
+
+      let replayDodged = false;
+      const replay = $('replay-btn');
+      replay.addEventListener('mouseenter', () => {
+        if (!replayDodged) {
+          replayDodged = true;
+          AudioFX.dodge();
+          replay.style.transform = 'translateX(95px)';
+          setMilo("One last dodge for the road.", '😉');
+        }
+      });
+      replay.addEventListener('click', () => {
+        state.stage = 0;
+        state.errors = 0;
+        state.iq = 105;
+        state.startTime = Date.now();
+        state.finished = false;
+        state.hintUsedOnStage = -1;
+        $('hud-errors').textContent = '0';
+        $('hud-iq').textContent = '105';
+        $('hud-time').textContent = '0:00';
+        setMilo("Back for more punishment? I respect it.", '😈');
+        renderStage();
+      });
+    }
+
+    // =========================================================
+    // Lightweight Canvas Confetti
+    // =========================================================
+    function launchConfetti() {
+      const canvas = $('confetti-canvas');
+      const ctx = canvas.getContext('2d');
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+      const colors = ['#2563eb', '#16a34a', '#f59e0b', '#ec4899', '#8b5cf6'];
+      const pieces = Array.from({ length: 110 }, () => ({
+        x: Math.random() * canvas.width,
+        y: -20 - Math.random() * 200,
+        w: 6 + Math.random() * 6,
+        h: 10 + Math.random() * 6,
+        vx: (Math.random() - 0.5) * 4,
+        vy: 2.5 + Math.random() * 4.5,
+        rot: Math.random() * Math.PI * 2,
+        vr: (Math.random() - 0.5) * 0.2,
+        color: colors[Math.floor(Math.random() * colors.length)]
+      }));
+
+      let frames = 0;
+      function step() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        pieces.forEach(p => {
+          p.x += p.vx;
+          p.y += p.vy;
+          p.rot += p.vr;
+          ctx.save();
+          ctx.translate(p.x, p.y);
+          ctx.rotate(p.rot);
+          ctx.fillStyle = p.color;
+          ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+          ctx.restore();
+        });
+        frames += 1;
+        if (frames < 210) requestAnimationFrame(step);
+        else ctx.clearRect(0, 0, canvas.width, canvas.height);
+      }
+      step();
+    }
+
+    function resetFullRun() {
+      if (state.cleanup) { state.cleanup(); state.cleanup = null; }
+      state.stage = 0;
+      state.errors = 0;
+      state.iq = 105;
+      state.startTime = Date.now();
+      state.finished = false;
+      state.hintUsedOnStage = -1;
+      $('hud-errors').textContent = '0';
+      $('hud-iq').textContent = '105';
+      $('hud-time').textContent = '0:00';
+      setMilo("Hardcore Mode engaged! No level skips. Good luck!", '💀');
+      renderStage();
+    }
+
+    // Boot
+    if (window.MetaJuice) window.MetaJuice.init(resetFullRun);
+    renderStage();
+  </script>
+</body>
+</html>
