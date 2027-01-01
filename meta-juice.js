@@ -29,7 +29,7 @@ window.MetaJuice = (function () {
     { id: 'no_hints', icon: '🧠', name: 'Zero Hints Given', desc: 'Complete all 50 stages without using any hint.' },
     { id: 'clean_hands', icon: '✨', name: 'Suspiciously Calm', desc: 'Finish with 10 or fewer User Errors.' },
     { id: 'speed_demon', icon: '⏱️', name: 'Sub-10 Speedrunner', desc: 'Finish all 50 stages in under 10 minutes.' },
-    { id: 'hardcore_champ', icon: '👑', name: 'Hardcore Legend', desc: 'Win Hardcore Mode (10 lives, no level skips!).' },
+    { id: 'hardcore_champ', icon: '👑', name: 'Hardcore Legend', desc: 'Win Hardcore Mode (10 lives, legit full run!).' },
     { id: 'beat_bot', icon: '⚡', name: 'Sub-5 Legend', desc: 'Finish a legit 50-stage run in under 5 minutes.' },
     { id: 'keyboard_wizard', icon: '⌨️', name: 'Warm-Up Cleared', desc: 'Reach Stage 10 without using a hint.' },
     { id: 'replay_victim', icon: '🔁', name: 'Glutton for Pain', desc: 'Click "Play Again" after beating the game.' }
@@ -369,14 +369,10 @@ window.MetaJuice = (function () {
     hintsThisRun = 0;
     warpedThisRun = false;
     const hcBtn = $('hardcore-btn');
-    const lvSel = $('level-select');
-    const jumpLink = $('jump-new-btn');
     if (hcBtn) {
       hcBtn.textContent = hardcore ? '💀 Hardcore: ON' : '💀 Hardcore: OFF';
       hcBtn.classList.toggle('hc-active', hardcore);
     }
-    if (lvSel) lvSel.style.display = hardcore ? 'none' : 'inline-block';
-    if (jumpLink) jumpLink.style.display = hardcore ? 'none' : 'inline';
     renderHearts();
     if (hardcore && resetCallback) {
       resetCallback();
