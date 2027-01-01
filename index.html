@@ -1804,10 +1804,10 @@
   </div>
 
   <script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
-  <script src="levels-extra.js?v=5"></script>
-  <script src="meta-juice.js?v=5"></script>
-  <script src="multiplayer-local.js?v=5"></script>
-  <script src="multiplayer-online.js?v=5"></script>
+  <script src="levels-extra.js?v=6"></script>
+  <script src="meta-juice.js?v=6"></script>
+  <script src="multiplayer-local.js?v=6"></script>
+  <script src="multiplayer-online.js?v=6"></script>
   <script>
     // =========================================================
     // Web Audio Synthesizer (Zero external assets required)
@@ -2075,13 +2075,15 @@
     }
     levelSelect.addEventListener('change', () => {
       const idx = Number(levelSelect.value);
-      jumpToStage(idx, `Warped to Stage ${idx + 1}. Good luck!`, '🌀');
+      if (window.MetaJuice && window.MetaJuice.onWarp) window.MetaJuice.onWarp();
+      jumpToStage(idx, `Warped to Stage ${idx + 1}. (Leaderboard disabled for this run!)`, '🌀');
     });
 
     // Quick Jump to New Levels (20–50)
     $('jump-new-btn').addEventListener('click', (e) => {
       e.preventDefault();
-      jumpToStage(19, "Jumping straight into the 30 brand-new levels? Respect.", '🔥');
+      if (window.MetaJuice && window.MetaJuice.onWarp) window.MetaJuice.onWarp();
+      jumpToStage(19, "Jumping straight into the 30 new levels! (Leaderboard disabled for this run.)", '🔥');
     });
 
     // =========================================================
