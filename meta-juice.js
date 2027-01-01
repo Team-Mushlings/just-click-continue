@@ -30,15 +30,9 @@ window.MetaJuice = (function () {
     { id: 'clean_hands', icon: '✨', name: 'Suspiciously Calm', desc: 'Finish with 10 or fewer User Errors.' },
     { id: 'speed_demon', icon: '⏱️', name: 'Sub-10 Speedrunner', desc: 'Finish all 50 stages in under 10 minutes.' },
     { id: 'hardcore_champ', icon: '👑', name: 'Hardcore Legend', desc: 'Win in Hardcore Mode (no level skips!).' },
-    { id: 'beat_bot', icon: '🤖', name: 'Bot Crusher', desc: 'Beat UX Nemesis (6:15) on the leaderboard.' },
+    { id: 'beat_bot', icon: '⚡', name: 'Sub-5 Legend', desc: 'Finish a legit 50-stage run in under 5 minutes.' },
     { id: 'keyboard_wizard', icon: '⌨️', name: 'Warm-Up Cleared', desc: 'Reach Stage 10 without using a hint.' },
     { id: 'replay_victim', icon: '🔁', name: 'Glutton for Pain', desc: 'Click "Play Again" after beating the game.' }
-  ];
-
-  const DEFAULT_BOTS = [
-    { name: 'UX Nemesis', timeMs: 375000, errors: 12, hardcore: true, bot: true },
-    { name: 'Intern Greg', timeMs: 582000, errors: 41, hardcore: false, bot: true },
-    { name: 'Milo (Bot)', timeMs: 754000, errors: 99, hardcore: false, bot: true }
   ];
 
   let store = {
@@ -71,6 +65,7 @@ window.MetaJuice = (function () {
   let stageStartTs = Date.now();
   let toastTimer = null;
   let hintsThisRun = 0;
+  let warpedThisRun = false;
   let lbTab = 'all'; // 'all' | 'hardcore'
 
   function fmtTime(ms) {
@@ -145,10 +140,7 @@ window.MetaJuice = (function () {
     const listEl = $('lb-list');
     if (!listEl) return;
 
-    let combined = [
-      ...store.runs.map(r => ({ ...r, bot: false })),
-      ...DEFAULT_BOTS
-    ];
+    let combined = store.runs.map(r => ({ ...r }));
     if (lbTab === 'hardcore') {
       combined = combined.filter(r => r.hardcore);
     }
@@ -157,19 +149,18 @@ window.MetaJuice = (function () {
 
     const medals = ['🥇', '🥈', '🥉'];
     listEl.innerHTML = top.map((r, i) => `
-      <div class="lb-row ${!r.bot && r.name === store.username ? 'me' : ''}">
+      <div class="lb-row ${r.name === store.username ? 'me' : ''}">
         <span class="lb-rank">${medals[i] || (i + 1)}</span>
         <div class="lb-info">
           <div class="lb-name">
             ${r.name}
-            ${r.bot ? '<span class="lb-tag bot">BOT</span>' : ''}
             ${r.hardcore ? '<span class="lb-tag hc">HC</span>' : ''}
           </div>
           <div class="lb-sub">${r.errors} err</div>
         </div>
         <div class="lb-time">${fmtTime(r.timeMs)}</div>
       </div>
-    `).join('') || '<div style="font-size:12px; color:var(--muted); text-align:center; padding:12px;">No runs yet!</div>';
+    `).join('') || '<div style="font-size:12px; color:var(--muted); text-align:center; padding:14px 8px; line-height:1.4;">No runs yet!<br/>Beat all 50 stages (no skips) to claim #1.</div>';
   }
 
   function openBadgesModal() {
@@ -228,20 +219,39 @@ window.MetaJuice = (function () {
   function onTitleHack() { unlock('title_hacker'); }
   function onPsychicMath() { unlock('psychic_math'); }
   function onOpenMultiplayer() { unlock('social_chaos'); }
-  function onReplay() { hintsThisRun = 0; unlock('replay_victim'); }
+  function onWarp() { warpedThisRun = true; }
+  function onReplay() { hintsThisRun = 0; warpedThisRun = false; unlock('replay_victim'); }
 
   function onVictory(elapsedMs, errors, iq, rank, formatTime) {
+    const root = $('stage-root');
+    if (warpedThisRun) {
+      if (window.GameAPI) {
+        window.GameAPI.setMilo("Nice warp! Skipped runs don't count for the Speedrun Leaderboard, cheater.", '🚨');
+      }
+      if (root) {
+        const warn = document.createElement('div');
+        warn.className = 'pb-banner';
+        warn.style.background = '#fef2f2';
+        warn.style.borderColor = '#fecaca';
+        warn.style.color = '#991b1b';
+        warn.innerHTML = '<span>🚨 <strong>Warped Run:</strong> Level-skip was used, so this time was NOT submitted to the Speedrun Leaderboard. Start from Stage 1 (or turn on Hardcore) for an official time!</span>';
+        const grid = root.querySelector('.report-grid');
+        if (grid) grid.after(warn);
+      }
+      return;
+    }
+
     unlock('survivor');
     if (hintsThisRun === 0) unlock('no_hints');
     if (errors <= 10) unlock('clean_hands');
     if (elapsedMs < 600000) unlock('speed_demon');
-    if (elapsedMs < 375000) unlock('beat_bot');
+    if (elapsedMs < 300000) unlock('beat_bot');
     if (hardcore) {
       unlock('hardcore_champ');
       store.hardcoreWins = (store.hardcoreWins || 0) + 1;
     }
 
-    // Record run to Speedrun Leaderboard!
+    // Record legit run to Speedrun Leaderboard!
     store.runs.push({
       name: store.username,
       timeMs: elapsedMs,
@@ -264,7 +274,6 @@ window.MetaJuice = (function () {
     renderLeaderboard();
 
     // Inject Personal Best + Copy Rage Report button into Victory Screen
-    const root = $('stage-root');
     if (!root) return;
     const pbHtml = document.createElement('div');
     pbHtml.className = 'pb-banner';
@@ -300,6 +309,7 @@ window.MetaJuice = (function () {
   function setHardcore(enabled, resetCallback) {
     hardcore = enabled;
     hintsThisRun = 0;
+    warpedThisRun = false;
     const hcBtn = $('hardcore-btn');
     const lvSel = $('level-select');
     const jumpLink = $('jump-new-btn');
@@ -389,6 +399,7 @@ window.MetaJuice = (function () {
     onBsodRestartClick,
     onTitleHack,
     onPsychicMath,
+    onWarp,
     onReplay,
     onVictory,
     getUsername: () => store.username,
