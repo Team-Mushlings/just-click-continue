@@ -29,7 +29,7 @@ window.MetaJuice = (function () {
     { id: 'no_hints', icon: '🧠', name: 'Zero Hints Given', desc: 'Complete all 50 stages without using any hint.' },
     { id: 'clean_hands', icon: '✨', name: 'Suspiciously Calm', desc: 'Finish with 10 or fewer User Errors.' },
     { id: 'speed_demon', icon: '⏱️', name: 'Sub-10 Speedrunner', desc: 'Finish all 50 stages in under 10 minutes.' },
-    { id: 'hardcore_champ', icon: '👑', name: 'Hardcore Legend', desc: 'Win in Hardcore Mode (no level skips!).' },
+    { id: 'hardcore_champ', icon: '👑', name: 'Hardcore Legend', desc: 'Win Hardcore Mode (10 lives, no level skips!).' },
     { id: 'beat_bot', icon: '⚡', name: 'Sub-5 Legend', desc: 'Finish a legit 50-stage run in under 5 minutes.' },
     { id: 'keyboard_wizard', icon: '⌨️', name: 'Warm-Up Cleared', desc: 'Reach Stage 10 without using a hint.' },
     { id: 'replay_victim', icon: '🔁', name: 'Glutton for Pain', desc: 'Click "Play Again" after beating the game.' }
@@ -62,11 +62,14 @@ window.MetaJuice = (function () {
   }
 
   let hardcore = false;
+  let lives = 10;
+  const MAX_LIVES = 10;
   let stageStartTs = Date.now();
   let toastTimer = null;
   let hintsThisRun = 0;
   let warpedThisRun = false;
   let lbTab = 'all'; // 'all' | 'hardcore'
+  let resetFn = null;
 
   function fmtTime(ms) {
     if (ms == null) return '--:--';
@@ -207,10 +210,64 @@ window.MetaJuice = (function () {
     if (stageIdx >= 49) unlock('boss_slayer');
   }
 
+  function renderHearts() {
+    const bar = $('hc-hearts-bar');
+    if (!bar) return;
+    if (!hardcore) {
+      bar.style.display = 'none';
+      return;
+    }
+    bar.style.display = 'flex';
+    const full = '❤️'.repeat(Math.max(0, lives));
+    const empty = '🖤'.repeat(Math.max(0, MAX_LIVES - lives));
+    bar.innerHTML = `<span style="font-weight:800; font-size:12px;">💀 HARDCORE LIVES (${lives}/${MAX_LIVES}):</span><span style="letter-spacing:2px; font-size:14px;">${full}${empty}</span>`;
+  }
+
+  function showHardcoreGameOver() {
+    if (window.GameAPI && window.GameAPI.clearCurrentStage) {
+      window.GameAPI.clearCurrentStage();
+    }
+    const root = $('stage-root');
+    if (!root) return;
+    if (window.GameAPI) {
+      window.GameAPI.setMilo("0 hearts left! Hardcore run terminated. Better luck next life!", '💀');
+    }
+    root.innerHTML = `
+      <div style="text-align:center; padding:26px 12px;">
+        <div style="font-size:56px; margin-bottom:6px;">💀</div>
+        <h1 class="stage-title" style="color:var(--danger);">HARDCORE GAME OVER</h1>
+        <p class="stage-sub">You lost all <strong>10 hearts</strong>! Milo keeps his undefeated streak.</p>
+        <div class="btn-row" style="justify-content:center; margin-top:22px;">
+          <button class="btn btn-danger" id="hc-retry-btn" style="padding:12px 24px;">🔄 Retry Hardcore (Stage 1)</button>
+          <button class="btn btn-secondary" id="hc-exit-btn" style="padding:12px 20px;">Switch to Standard</button>
+        </div>
+      </div>
+    `;
+    $('hc-retry-btn').addEventListener('click', () => {
+      lives = MAX_LIVES;
+      hintsThisRun = 0;
+      warpedThisRun = false;
+      renderHearts();
+      if (resetFn) resetFn();
+    });
+    $('hc-exit-btn').addEventListener('click', () => {
+      setHardcore(false, resetFn);
+      if (window.GameAPI) window.GameAPI.jumpToStage(0, "Back to Standard Mode! Unlimited mistakes restored.", '🙂');
+    });
+  }
+
   function onError(totalErrors) {
     if (totalErrors >= 1) unlock('first_blood');
     if (totalErrors >= 25) unlock('error_lord');
     if (totalErrors >= 50) unlock('rage_legend');
+
+    if (hardcore && lives > 0) {
+      lives = Math.max(0, lives - 1);
+      renderHearts();
+      if (lives <= 0) {
+        showHardcoreGameOver();
+      }
+    }
   }
 
   function onMute() { unlock('muted_coward'); }
@@ -308,6 +365,7 @@ window.MetaJuice = (function () {
 
   function setHardcore(enabled, resetCallback) {
     hardcore = enabled;
+    lives = MAX_LIVES;
     hintsThisRun = 0;
     warpedThisRun = false;
     const hcBtn = $('hardcore-btn');
@@ -319,15 +377,18 @@ window.MetaJuice = (function () {
     }
     if (lvSel) lvSel.style.display = hardcore ? 'none' : 'inline-block';
     if (jumpLink) jumpLink.style.display = hardcore ? 'none' : 'inline';
+    renderHearts();
     if (hardcore && resetCallback) {
       resetCallback();
     }
   }
 
   function init(resetCallback) {
+    resetFn = resetCallback;
     updateBadgeCount();
     syncUsernameUI();
     renderLeaderboard();
+    renderHearts();
 
     // Live split timer
     setInterval(() => {
