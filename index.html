@@ -2751,7 +2751,19 @@
               const v = b.dataset.v;
               if (!gaslitOnce && v === '4') {
                 gaslitOnce = true;
-                recordError("Wrong! It clearly says 2 + 3. Read more carefully!", '😏');
+                AudioFX.dodge();
+                const card = $('game-card');
+                card.classList.remove('shake');
+                void card.offsetWidth;
+                card.classList.add('shake');
+                setMilo("Wrong! It clearly says 2 + 3. Read more carefully! (I'll let that one slide.)", '😏');
+                renderRound();
+                return;
+              }
+              if (!gaslitOnce && v === '5') {
+                AudioFX.ding();
+                round = 2;
+                setMilo("Wait... how did you know I was about to change it to 2 + 3?! Psychic!", '🤯');
                 renderRound();
                 return;
               }
