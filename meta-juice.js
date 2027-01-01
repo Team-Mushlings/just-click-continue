@@ -1,36 +1,65 @@
 // =========================================================
-// Just Click Continue. — Meta Juice Engine
-// Hardcore Speedrun Mode, Split Timer, Achievements,
-// Dynamic Cursed Themes & Shareable Rage Report
+// Just Click Continue. — Meta Juice Engine v2
+// Left-Side Speedrun Leaderboard, Username System,
+// 24 Unlockable Badges, Hardcore Mode & Dynamic Themes
 // =========================================================
 window.MetaJuice = (function () {
-  const STORAGE_KEY = 'jcc_meta_v1';
+  const STORAGE_KEY = 'jcc_meta_v2';
+  const OLD_KEY = 'jcc_meta_v1';
   const $ = (id) => document.getElementById(id);
 
   const ACHIEVEMENTS = [
     { id: 'first_blood', icon: '🩸', name: 'First Victim', desc: 'Make your very first User Error.' },
-    { id: 'muted_coward', icon: '🔇', name: 'Muted Coward', desc: 'Mute Milo after he boosted the volume.' },
+    { id: 'named_victim', icon: '🪪', name: 'Official Employee', desc: 'Set your custom username.' },
+    { id: 'title_hacker', icon: '🕵️', name: 'Outside the Box', desc: 'Beat Stage 1 by clicking "Continue" in the title.' },
+    { id: 'muted_coward', icon: '🔇', name: 'Muted Coward', desc: 'Mute Milo after he boosts the volume.' },
     { id: 'hint_beggar', icon: '📖', name: 'Swallowed Your Pride', desc: 'Ask Milo for a hint.' },
+    { id: 'psychic_math', icon: '🔮', name: 'Mind Reader', desc: 'Predict "5" on Stage 14 before Milo gaslights you.' },
     { id: 'error_lord', icon: '💀', name: 'Click Victim', desc: 'Reach 25 User Errors in one run.' },
+    { id: 'rage_legend', icon: '🌋', name: 'Keyboard Destroyer', desc: 'Reach 50 User Errors in one run.' },
+    { id: 'social_chaos', icon: '👥', name: 'Party Animal', desc: 'Open Multiplayer to drag a friend into the chaos.' },
     { id: 'halfway', icon: '🔥', name: 'Halfway to Madness', desc: 'Reach Stage 25.' },
+    { id: 'precision_pro', icon: '🎯', name: 'Precision Addict', desc: 'Reach Stage 30 (Precision Tier).' },
+    { id: 'unhinged_soul', icon: '🤪', name: 'Officially Unhinged', desc: 'Reach Stage 35 (Unhinged Tier).' },
     { id: 'nightmare_enter', icon: '👁️', name: 'Into the Nightmare', desc: 'Reach Stage 40 (Nightmare Mode).' },
+    { id: 'omega_chaos', icon: '⚡', name: 'Chaos Walker', desc: 'Reach Stage 45 (Omega Chaos).' },
     { id: 'boss_slayer', icon: '⚔️', name: "Milo's Nemesis", desc: 'Defeat the Stage 49 Omega Boss.' },
     { id: 'clicked_restart', icon: '🤡', name: 'Actual Masochist', desc: 'Click "Restart from Stage 1" on the BSOD.' },
     { id: 'survivor', icon: '🏆', name: '50-Stage Survivor', desc: 'Complete all 50 stages of EasyOnboard™.' },
-    { id: 'hardcore_champ', icon: '👑', name: 'Hardcore Legend', desc: 'Win in Hardcore Mode (no level skips!).' }
+    { id: 'no_hints', icon: '🧠', name: 'Zero Hints Given', desc: 'Complete all 50 stages without using any hint.' },
+    { id: 'clean_hands', icon: '✨', name: 'Suspiciously Calm', desc: 'Finish with 10 or fewer User Errors.' },
+    { id: 'speed_demon', icon: '⏱️', name: 'Sub-10 Speedrunner', desc: 'Finish all 50 stages in under 10 minutes.' },
+    { id: 'hardcore_champ', icon: '👑', name: 'Hardcore Legend', desc: 'Win in Hardcore Mode (no level skips!).' },
+    { id: 'beat_bot', icon: '🤖', name: 'Bot Crusher', desc: 'Beat UX Nemesis (6:15) on the leaderboard.' },
+    { id: 'keyboard_wizard', icon: '⌨️', name: 'Warm-Up Cleared', desc: 'Reach Stage 10 without using a hint.' },
+    { id: 'replay_victim', icon: '🔁', name: 'Glutton for Pain', desc: 'Click "Play Again" after beating the game.' }
+  ];
+
+  const DEFAULT_BOTS = [
+    { name: 'UX Nemesis', timeMs: 375000, errors: 12, hardcore: true, bot: true },
+    { name: 'Intern Greg', timeMs: 582000, errors: 41, hardcore: false, bot: true },
+    { name: 'Milo (Bot)', timeMs: 754000, errors: 99, hardcore: false, bot: true }
   ];
 
   let store = {
+    username: 'Guest_' + Math.floor(100 + Math.random() * 900),
+    hasCustomName: false,
     unlocked: {},
     bestTimeMs: null,
     bestErrors: null,
-    hardcoreWins: 0
+    hardcoreWins: 0,
+    runs: [] // [{ name, timeMs, errors, hardcore, ts }]
   };
 
   try {
-    const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null');
+    const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || localStorage.getItem(OLD_KEY) || 'null');
     if (saved && typeof saved === 'object') {
-      store = { ...store, ...saved, unlocked: saved.unlocked || {} };
+      store = {
+        ...store,
+        ...saved,
+        unlocked: saved.unlocked || {},
+        runs: Array.isArray(saved.runs) ? saved.runs : []
+      };
     }
   } catch (_) {}
 
@@ -41,6 +70,17 @@ window.MetaJuice = (function () {
   let hardcore = false;
   let stageStartTs = Date.now();
   let toastTimer = null;
+  let hintsThisRun = 0;
+  let lbTab = 'all'; // 'all' | 'hardcore'
+
+  function fmtTime(ms) {
+    if (ms == null) return '--:--';
+    const totalSec = Math.floor(ms / 1000);
+    const m = Math.floor(totalSec / 60);
+    const s = totalSec % 60;
+    const tenths = Math.floor((ms % 1000) / 100);
+    return `${m}:${String(s).padStart(2, '0')}.${tenths}`;
+  }
 
   function unlock(id) {
     if (store.unlocked[id]) return;
@@ -58,7 +98,7 @@ window.MetaJuice = (function () {
   function showToast(ach) {
     const el = $('ach-toast');
     if (!el) return;
-    el.innerHTML = `<span style="font-size:22px;">${ach.icon}</span><div><div style="font-size:10px; text-transform:uppercase; letter-spacing:0.06em; opacity:0.8;">Achievement Unlocked</div><div style="font-weight:800; font-size:13.5px;">${ach.name}</div></div>`;
+    el.innerHTML = `<span style="font-size:22px;">${ach.icon}</span><div><div style="font-size:10px; text-transform:uppercase; letter-spacing:0.06em; opacity:0.8;">Badge Unlocked (${Object.keys(store.unlocked).length}/${ACHIEVEMENTS.length})</div><div style="font-weight:800; font-size:13.5px;">${ach.name}</div></div>`;
     el.classList.add('show');
     clearTimeout(toastTimer);
     toastTimer = setTimeout(() => el.classList.remove('show'), 3200);
@@ -71,10 +111,74 @@ window.MetaJuice = (function () {
     btn.textContent = `🏆 Badges: ${count}/${ACHIEVEMENTS.length}`;
   }
 
+  function syncUsernameUI() {
+    const label = $('sb-username');
+    if (label) label.textContent = store.username;
+    const onName = $('on-name');
+    if (onName && (!onName.value || onName.value === 'Player' || onName.dataset.synced)) {
+      onName.value = store.username;
+      onName.dataset.synced = '1';
+    }
+    const sp1 = $('sp-n1');
+    if (sp1 && (!sp1.value || sp1.value === 'Player 1' || sp1.dataset.synced)) {
+      sp1.value = store.username;
+      sp1.dataset.synced = '1';
+    }
+  }
+
+  function setUsername(raw) {
+    const clean = (raw || '').trim().replace(/[<>]/g, '').slice(0, 18);
+    if (!clean) return false;
+    store.username = clean;
+    store.hasCustomName = true;
+    saveStore();
+    syncUsernameUI();
+    renderLeaderboard();
+    unlock('named_victim');
+    if (window.GameAPI) {
+      window.GameAPI.setMilo(`Welcome, ${clean}! Added to your permanent HR record.`, '🪪');
+    }
+    return true;
+  }
+
+  function renderLeaderboard() {
+    const listEl = $('lb-list');
+    if (!listEl) return;
+
+    let combined = [
+      ...store.runs.map(r => ({ ...r, bot: false })),
+      ...DEFAULT_BOTS
+    ];
+    if (lbTab === 'hardcore') {
+      combined = combined.filter(r => r.hardcore);
+    }
+    combined.sort((a, b) => a.timeMs - b.timeMs);
+    const top = combined.slice(0, 10);
+
+    const medals = ['🥇', '🥈', '🥉'];
+    listEl.innerHTML = top.map((r, i) => `
+      <div class="lb-row ${!r.bot && r.name === store.username ? 'me' : ''}">
+        <span class="lb-rank">${medals[i] || (i + 1)}</span>
+        <div class="lb-info">
+          <div class="lb-name">
+            ${r.name}
+            ${r.bot ? '<span class="lb-tag bot">BOT</span>' : ''}
+            ${r.hardcore ? '<span class="lb-tag hc">HC</span>' : ''}
+          </div>
+          <div class="lb-sub">${r.errors} err</div>
+        </div>
+        <div class="lb-time">${fmtTime(r.timeMs)}</div>
+      </div>
+    `).join('') || '<div style="font-size:12px; color:var(--muted); text-align:center; padding:12px;">No runs yet!</div>';
+  }
+
   function openBadgesModal() {
     const modal = $('badges-modal');
     const list = $('badges-list');
     if (!modal || !list) return;
+    const count = Object.keys(store.unlocked).length;
+    const titleEl = $('badges-modal-title');
+    if (titleEl) titleEl.textContent = `🏆 Achievements & Badges (${count}/${ACHIEVEMENTS.length})`;
     list.innerHTML = ACHIEVEMENTS.map(a => {
       const got = Boolean(store.unlocked[a.id]);
       return `
@@ -93,7 +197,7 @@ window.MetaJuice = (function () {
   function applyThemeForStage(stageIdx, totalPlayable) {
     const b = document.body;
     b.classList.remove('theme-tense', 'theme-unhinged', 'theme-nightmare', 'theme-boss');
-    if (stageIdx >= totalPlayable) return; // Victory returns to clean celebratory look
+    if (stageIdx >= totalPlayable) return;
     if (stageIdx >= 48) b.classList.add('theme-boss');
     else if (stageIdx >= 39) b.classList.add('theme-nightmare');
     else if (stageIdx >= 29) b.classList.add('theme-unhinged');
@@ -103,26 +207,50 @@ window.MetaJuice = (function () {
   function onStageEnter(stageIdx, totalPlayable) {
     stageStartTs = Date.now();
     applyThemeForStage(stageIdx, totalPlayable);
+    if (stageIdx >= 9 && hintsThisRun === 0) unlock('keyboard_wizard');
     if (stageIdx >= 24) unlock('halfway');
+    if (stageIdx >= 29) unlock('precision_pro');
+    if (stageIdx >= 34) unlock('unhinged_soul');
     if (stageIdx >= 39) unlock('nightmare_enter');
+    if (stageIdx >= 44) unlock('omega_chaos');
     if (stageIdx >= 49) unlock('boss_slayer');
   }
 
   function onError(totalErrors) {
     if (totalErrors >= 1) unlock('first_blood');
     if (totalErrors >= 25) unlock('error_lord');
+    if (totalErrors >= 50) unlock('rage_legend');
   }
 
   function onMute() { unlock('muted_coward'); }
-  function onHint() { unlock('hint_beggar'); }
+  function onHint() { hintsThisRun += 1; unlock('hint_beggar'); }
   function onBsodRestartClick() { unlock('clicked_restart'); }
+  function onTitleHack() { unlock('title_hacker'); }
+  function onPsychicMath() { unlock('psychic_math'); }
+  function onOpenMultiplayer() { unlock('social_chaos'); }
+  function onReplay() { hintsThisRun = 0; unlock('replay_victim'); }
 
   function onVictory(elapsedMs, errors, iq, rank, formatTime) {
     unlock('survivor');
+    if (hintsThisRun === 0) unlock('no_hints');
+    if (errors <= 10) unlock('clean_hands');
+    if (elapsedMs < 600000) unlock('speed_demon');
+    if (elapsedMs < 375000) unlock('beat_bot');
     if (hardcore) {
       unlock('hardcore_champ');
       store.hardcoreWins = (store.hardcoreWins || 0) + 1;
     }
+
+    // Record run to Speedrun Leaderboard!
+    store.runs.push({
+      name: store.username,
+      timeMs: elapsedMs,
+      errors,
+      hardcore,
+      ts: Date.now()
+    });
+    store.runs.sort((a, b) => a.timeMs - b.timeMs);
+    store.runs = store.runs.slice(0, 25);
 
     let newRecord = false;
     if (store.bestTimeMs === null || elapsedMs < store.bestTimeMs) {
@@ -133,6 +261,7 @@ window.MetaJuice = (function () {
       store.bestErrors = errors;
     }
     saveStore();
+    renderLeaderboard();
 
     // Inject Personal Best + Copy Rage Report button into Victory Screen
     const root = $('stage-root');
@@ -140,7 +269,7 @@ window.MetaJuice = (function () {
     const pbHtml = document.createElement('div');
     pbHtml.className = 'pb-banner';
     pbHtml.innerHTML = `
-      <span>🏅 Personal Best: <strong>${formatTime(store.bestTimeMs)}</strong> • Fewest Errors: <strong>${store.bestErrors}</strong> ${newRecord ? '✨ NEW PB!' : ''}</span>
+      <span>🏅 <strong>${store.username}</strong> • PB: <strong>${formatTime(store.bestTimeMs)}</strong> • Fewest Errors: <strong>${store.bestErrors}</strong> ${newRecord ? '✨ NEW PB!' : ''}</span>
       <button class="btn btn-secondary" id="copy-report-btn" style="padding:7px 14px; font-size:12.5px;">📋 Copy Rage Report</button>
     `;
     const grid = root.querySelector('.report-grid');
@@ -152,7 +281,7 @@ window.MetaJuice = (function () {
         const modeTag = hardcore ? '💀 HARDCORE MODE' : 'Standard Mode';
         const badgeCount = Object.keys(store.unlocked).length;
         const text = [
-          `🏆 I survived JUST CLICK CONTINUE. (50 Levels)!`,
+          `🏆 ${store.username} survived JUST CLICK CONTINUE. (50 Levels)!`,
           `Mode: ${modeTag}`,
           `⏱️ Time: ${formatTime(elapsedMs)} | ❌ User Errors: ${errors}`,
           `🧠 Final Est. IQ: ${iq} | 🎖️ Rank: ${rank}`,
@@ -170,6 +299,7 @@ window.MetaJuice = (function () {
 
   function setHardcore(enabled, resetCallback) {
     hardcore = enabled;
+    hintsThisRun = 0;
     const hcBtn = $('hardcore-btn');
     const lvSel = $('level-select');
     const jumpLink = $('jump-new-btn');
@@ -186,6 +316,8 @@ window.MetaJuice = (function () {
 
   function init(resetCallback) {
     updateBadgeCount();
+    syncUsernameUI();
+    renderLeaderboard();
 
     // Live split timer
     setInterval(() => {
@@ -196,24 +328,55 @@ window.MetaJuice = (function () {
       }
     }, 100);
 
-    const hcBtn = $('hardcore-btn');
-    if (hcBtn) {
-      hcBtn.addEventListener('click', () => {
-        setHardcore(!hardcore, resetCallback);
+    // Username editor in sidebar
+    const editBtn = $('sb-edit-user');
+    const form = $('sb-user-form');
+    const input = $('sb-user-input');
+    const saveBtn = $('sb-user-save');
+    if (editBtn && form && input && saveBtn) {
+      editBtn.addEventListener('click', () => {
+        const open = form.style.display === 'flex';
+        form.style.display = open ? 'none' : 'flex';
+        if (!open) { input.value = store.username; input.focus(); input.select(); }
+      });
+      const doSave = () => {
+        if (setUsername(input.value)) form.style.display = 'none';
+      };
+      saveBtn.addEventListener('click', doSave);
+      input.addEventListener('keydown', (e) => { if (e.key === 'Enter') doSave(); });
+    }
+
+    // Leaderboard tabs
+    const tAll = $('lb-tab-all');
+    const tHc = $('lb-tab-hc');
+    if (tAll && tHc) {
+      tAll.addEventListener('click', () => {
+        lbTab = 'all';
+        tAll.classList.add('active'); tHc.classList.remove('active');
+        renderLeaderboard();
+      });
+      tHc.addEventListener('click', () => {
+        lbTab = 'hardcore';
+        tHc.classList.add('active'); tAll.classList.remove('active');
+        renderLeaderboard();
       });
     }
 
+    const hcBtn = $('hardcore-btn');
+    if (hcBtn) hcBtn.addEventListener('click', () => setHardcore(!hardcore, resetCallback));
+
     const badgesBtn = $('badges-btn');
     if (badgesBtn) badgesBtn.addEventListener('click', openBadgesModal);
+
+    const mpBtn = $('mp-btn');
+    if (mpBtn) mpBtn.addEventListener('click', onOpenMultiplayer);
 
     const closeBtn = $('badges-close');
     if (closeBtn) closeBtn.addEventListener('click', () => $('badges-modal').classList.remove('open'));
 
     const modal = $('badges-modal');
     if (modal) {
-      modal.addEventListener('click', (e) => {
-        if (e.target === modal) modal.classList.remove('open');
-      });
+      modal.addEventListener('click', (e) => { if (e.target === modal) modal.classList.remove('open'); });
     }
   }
 
@@ -224,7 +387,11 @@ window.MetaJuice = (function () {
     onMute,
     onHint,
     onBsodRestartClick,
+    onTitleHack,
+    onPsychicMath,
+    onReplay,
     onVictory,
+    getUsername: () => store.username,
     isHardcore: () => hardcore
   };
 })();
