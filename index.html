@@ -1804,10 +1804,10 @@
   </div>
 
   <script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
-  <script src="levels-extra.js"></script>
-  <script src="meta-juice.js"></script>
-  <script src="multiplayer-local.js"></script>
-  <script src="multiplayer-online.js"></script>
+  <script src="levels-extra.js?v=5"></script>
+  <script src="meta-juice.js?v=5"></script>
+  <script src="multiplayer-local.js?v=5"></script>
+  <script src="multiplayer-online.js?v=5"></script>
   <script>
     // =========================================================
     // Web Audio Synthesizer (Zero external assets required)
@@ -2156,7 +2156,7 @@
       ];
 
       $('secret-continue').addEventListener('click', () => {
-        if (window.MetaJuice) window.MetaJuice.onTitleHack();
+        if (window.MetaJuice && window.MetaJuice.onTitleHack) window.MetaJuice.onTitleHack();
         nextStage("Wait... you clicked the title? Ugh. Fine, I'll allow it.", '😒');
       });
 
@@ -3214,7 +3214,7 @@
                 return;
               }
               if (!gaslitOnce && v === '5') {
-                if (window.MetaJuice) window.MetaJuice.onPsychicMath();
+                if (window.MetaJuice && window.MetaJuice.onPsychicMath) window.MetaJuice.onPsychicMath();
                 AudioFX.ding();
                 round = 2;
                 setMilo("Wait... how did you know I was about to change it to 2 + 3?! Psychic!", '🤯');
@@ -4124,7 +4124,7 @@
         }
       });
       replay.addEventListener('click', () => {
-        if (window.MetaJuice) window.MetaJuice.onReplay();
+        if (window.MetaJuice && window.MetaJuice.onReplay) window.MetaJuice.onReplay();
         state.stage = 0;
         state.errors = 0;
         state.iq = 105;
