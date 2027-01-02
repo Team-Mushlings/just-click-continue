@@ -163,6 +163,8 @@ window.OnlineMP = (function () {
         }
       } else if (msg.type.startsWith('sp_')) {
         handleOnlineSplitMsg(msg);
+      } else if (msg.type.startsWith('pt_') && window.OnlineParty) {
+        window.OnlineParty.handleMessage(on.myId, true, broadcast, senderId, msg);
       }
     } else {
       // Guest receives messages from host
@@ -173,7 +175,7 @@ window.OnlineMP = (function () {
           if (on.players[on.myId] && on.players[on.myId].finished) {
             renderOnlinePodium();
           }
-        } else if (!sp.active) {
+        } else if (!sp.active && !(window.OnlineParty && window.OnlineParty.isActive())) {
           renderLobby();
         }
       } else if (msg.type === 'start') {
@@ -182,6 +184,8 @@ window.OnlineMP = (function () {
         showSabotageToast(msg.from || 'Opponent');
       } else if (msg.type.startsWith('sp_')) {
         handleOnlineSplitMsg(msg);
+      } else if (msg.type.startsWith('pt_') && window.OnlineParty) {
+        window.OnlineParty.handleMessage(on.myId, false, sendToHost, senderId, msg);
       }
     }
   }
@@ -838,6 +842,7 @@ window.OnlineMP = (function () {
 
   function leaveOnline() {
     spClose();
+    if (window.OnlineParty) window.OnlineParty.stopAll();
     cleanupPeer();
     const banner = $('mp-banner');
     if (banner) banner.style.display = 'none';
@@ -894,7 +899,9 @@ window.OnlineMP = (function () {
       startRaceBtn.addEventListener('click', () => {
         if (!on.isHost) return;
         const mode = $('on-mode') ? $('on-mode').value : 'race';
-        if (mode === 'split') {
+        if (mode === 'party' && window.OnlineParty) {
+          window.OnlineParty.startAsHost(on.myId, on.roomCode, on.players, Number($('on-stages').value), broadcast);
+        } else if (mode === 'split') {
           startOnlineSplitAsHost();
         } else {
           const count = Number($('on-stages').value);
@@ -914,6 +921,7 @@ window.OnlineMP = (function () {
 
   return {
     init,
+    leave: leaveOnline,
     isOnlineActive,
     onOnlineError,
     onOnlineStageCleared
