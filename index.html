@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -23,8 +24,15 @@
       --radius: 16px;
     }
 
-    * { box-sizing: border-box; user-select: none; }
-    input, textarea { user-select: text; }
+    * {
+      box-sizing: border-box;
+      user-select: none;
+    }
+
+    input,
+    textarea {
+      user-select: text;
+    }
 
     body {
       margin: 0;
@@ -77,14 +85,24 @@
       box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
     }
 
-    .pill strong { color: var(--text); font-variant-numeric: tabular-nums; }
-    .pill.danger strong { color: var(--danger); }
+    .pill strong {
+      color: var(--text);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .pill.danger strong {
+      color: var(--danger);
+    }
 
     .mute-btn {
       cursor: pointer;
       transition: transform 0.15s ease, background 0.15s ease;
     }
-    .mute-btn:hover { background: #fff; transform: translateY(-1px); }
+
+    .mute-btn:hover {
+      background: #fff;
+      transform: translateY(-1px);
+    }
 
     /* Main Card */
     .card {
@@ -100,14 +118,31 @@
     }
 
     .card.shake {
-      animation: shake 0.36s cubic-bezier(.36,.07,.19,.97) both;
+      animation: shake 0.36s cubic-bezier(.36, .07, .19, .97) both;
     }
 
     @keyframes shake {
-      10%, 90% { transform: translate3d(-2px, 0, 0); }
-      20%, 80% { transform: translate3d(4px, 0, 0); }
-      30%, 50%, 70% { transform: translate3d(-6px, 0, 0); }
-      40%, 60% { transform: translate3d(6px, 0, 0); }
+
+      10%,
+      90% {
+        transform: translate3d(-2px, 0, 0);
+      }
+
+      20%,
+      80% {
+        transform: translate3d(4px, 0, 0);
+      }
+
+      30%,
+      50%,
+      70% {
+        transform: translate3d(-6px, 0, 0);
+      }
+
+      40%,
+      60% {
+        transform: translate3d(6px, 0, 0);
+      }
     }
 
     /* Fake Progress Header */
@@ -213,9 +248,17 @@
     }
 
     @keyframes pop {
-      0% { transform: scale(1); }
-      50% { transform: scale(1.22) rotate(-6deg); }
-      100% { transform: scale(1); }
+      0% {
+        transform: scale(1);
+      }
+
+      50% {
+        transform: scale(1.22) rotate(-6deg);
+      }
+
+      100% {
+        transform: scale(1);
+      }
     }
 
     .milo-content {
@@ -250,6 +293,7 @@
       white-space: nowrap;
       transition: all 0.15s ease;
     }
+
     .hint-btn:hover {
       background: #fff;
       color: var(--text);
@@ -272,35 +316,49 @@
       transition: transform 0.12s ease, background 0.15s ease, box-shadow 0.15s ease, opacity 0.15s ease;
     }
 
-    .btn:active { transform: scale(0.97); }
+    .btn:active {
+      transform: scale(0.97);
+    }
 
     .btn-primary {
       background: var(--primary);
       color: #fff;
       box-shadow: 0 4px 12px rgba(37, 99, 235, 0.25);
     }
-    .btn-primary:hover { background: var(--primary-hover); }
+
+    .btn-primary:hover {
+      background: var(--primary-hover);
+    }
 
     .btn-secondary {
       background: #fff;
       color: var(--text);
       border-color: var(--border);
     }
-    .btn-secondary:hover { background: #f8fafc; }
+
+    .btn-secondary:hover {
+      background: #f8fafc;
+    }
 
     .btn-success {
       background: var(--success);
       color: #fff;
       box-shadow: 0 4px 12px rgba(22, 163, 74, 0.25);
     }
-    .btn-success:hover { background: #15803d; }
+
+    .btn-success:hover {
+      background: #15803d;
+    }
 
     .btn-danger {
       background: var(--danger);
       color: #fff;
       box-shadow: 0 4px 12px rgba(220, 38, 38, 0.25);
     }
-    .btn-danger:hover { background: #b91c1c; }
+
+    .btn-danger:hover {
+      background: #b91c1c;
+    }
 
     .btn:disabled {
       opacity: 0.45;
@@ -323,7 +381,10 @@
       border-radius: 4px;
       transition: color 0.15s ease;
     }
-    .secret-word:hover { color: var(--primary); }
+
+    .secret-word:hover {
+      color: var(--primary);
+    }
 
     /* Stage 2 TOS */
     .tos-box {
@@ -339,7 +400,9 @@
       margin-bottom: 16px;
     }
 
-    .tos-box p { margin: 0 0 10px; }
+    .tos-box p {
+      margin: 0 0 10px;
+    }
 
     .tos-check-wrap {
       display: flex;
@@ -380,7 +443,10 @@
       border-radius: 12px;
       transition: background 0.15s ease;
     }
-    .vol-num:hover { background: #f1f5f9; }
+
+    .vol-num:hover {
+      background: #f1f5f9;
+    }
 
     .vol-input {
       font-size: 48px;
@@ -428,7 +494,7 @@
       border: 1px solid #cbd5e1;
       padding: 16px 22px;
       border-radius: 10px;
-      box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
       cursor: pointer;
     }
 
@@ -463,7 +529,10 @@
       margin-bottom: 14px;
       transition: border-color 0.15s ease;
     }
-    .pw-input:focus { border-color: var(--primary); }
+
+    .pw-input:focus {
+      border-color: var(--primary);
+    }
 
     .rules-list {
       list-style: none;
@@ -527,11 +596,15 @@
       align-items: center;
       justify-content: center;
     }
+
     .stuck-handle:hover {
       background: rgba(37, 99, 235, 0.2);
       border: 1.5px solid var(--primary);
     }
-    .stuck-handle:active { cursor: grabbing; }
+
+    .stuck-handle:active {
+      cursor: grabbing;
+    }
 
     /* Stage 7 Popups */
     .popup-arena {
@@ -568,7 +641,10 @@
       justify-content: space-between;
       cursor: grab;
     }
-    .popup-bar:active { cursor: grabbing; }
+
+    .popup-bar:active {
+      cursor: grabbing;
+    }
 
     .popup-x {
       background: #ef4444;
@@ -660,8 +736,13 @@
     }
 
     @keyframes pulse {
-      from { transform: translateX(-50%) scale(1); }
-      to { transform: translateX(-50%) scale(1.05); }
+      from {
+        transform: translateX(-50%) scale(1);
+      }
+
+      to {
+        transform: translateX(-50%) scale(1.05);
+      }
     }
 
     .gold-bait {
@@ -695,8 +776,16 @@
       padding: 0 4px;
       line-height: 1;
     }
-    .star-btn:hover { transform: scale(1.16); }
-    .star-btn.lit { color: #f59e0b; text-shadow: 0 4px 12px rgba(245, 158, 11, 0.35); }
+
+    .star-btn:hover {
+      transform: scale(1.16);
+    }
+
+    .star-btn.lit {
+      color: #f59e0b;
+      text-shadow: 0 4px 12px rgba(245, 158, 11, 0.35);
+    }
+
     .star-btn.broken {
       transform: translateY(44px) rotate(38deg);
       opacity: 0.22;
@@ -710,7 +799,10 @@
       font-weight: 900;
       transition: transform 0.15s ease;
     }
-    .stolen-star:hover { transform: scale(1.35) rotate(12deg); }
+
+    .stolen-star:hover {
+      transform: scale(1.35) rotate(12deg);
+    }
 
     /* Stage 11: Useless Machine Toggles */
     .toggle-list {
@@ -745,6 +837,7 @@
       transition: background 0.18s ease;
       flex-shrink: 0;
     }
+
     .switch::after {
       content: '';
       position: absolute;
@@ -754,11 +847,17 @@
       height: 20px;
       border-radius: 50%;
       background: #fff;
-      box-shadow: 0 1px 4px rgba(0,0,0,0.2);
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.2);
       transition: transform 0.18s ease;
     }
-    .switch.on { background: var(--success); }
-    .switch.on::after { transform: translateX(22px); }
+
+    .switch.on {
+      background: var(--success);
+    }
+
+    .switch.on::after {
+      transform: translateX(22px);
+    }
 
     .hand-poke {
       position: absolute;
@@ -769,6 +868,7 @@
       transition: all 0.2s ease;
       pointer-events: none;
     }
+
     .hand-poke.show {
       opacity: 1;
       transform: translateX(0);
@@ -825,14 +925,17 @@
       transition: transform 0.12s ease;
       text-align: center;
     }
-    .dl-fake:hover { transform: translateY(-2px); }
+
+    .dl-fake:hover {
+      transform: translateY(-2px);
+    }
 
     .ad-badge {
       position: absolute;
       top: 4px;
       right: 6px;
       font-size: 9px;
-      background: rgba(0,0,0,0.35);
+      background: rgba(0, 0, 0, 0.35);
       padding: 1px 4px;
       border-radius: 3px;
       letter-spacing: 0.04em;
@@ -852,7 +955,10 @@
       cursor: pointer;
       font-family: inherit;
     }
-    .dl-real:hover { color: var(--text); }
+
+    .dl-real:hover {
+      color: var(--text);
+    }
 
     /* Stage 14: Math Gaslight */
     .math-eq {
@@ -881,18 +987,38 @@
       color: #0369a1;
       margin-left: 4px;
     }
-    .tier-badge.t-annoying { background: #fef3c7; color: #b45309; }
-    .tier-badge.t-psych { background: #fce7f3; color: #be185d; }
-    .tier-badge.t-unhinged { background: #fee2e2; color: #b91c1c; }
-    .tier-badge.t-nightmare { background: #450a0a; color: #fca5a5; }
-    .tier-badge.t-boss { background: #1e1b4b; color: #fde047; }
+
+    .tier-badge.t-annoying {
+      background: #fef3c7;
+      color: #b45309;
+    }
+
+    .tier-badge.t-psych {
+      background: #fce7f3;
+      color: #be185d;
+    }
+
+    .tier-badge.t-unhinged {
+      background: #fee2e2;
+      color: #b91c1c;
+    }
+
+    .tier-badge.t-nightmare {
+      background: #450a0a;
+      color: #fca5a5;
+    }
+
+    .tier-badge.t-boss {
+      background: #1e1b4b;
+      color: #fde047;
+    }
 
     .level-select {
       font-family: inherit;
       font-size: 12px;
       font-weight: 700;
       color: var(--text);
-      background: rgba(255,255,255,0.92);
+      background: rgba(255, 255, 255, 0.92);
       border: 1px solid var(--border);
       border-radius: 999px;
       padding: 5px 10px;
@@ -908,12 +1034,14 @@
       overflow: hidden;
       margin-bottom: 14px;
     }
+
     .stroop-timer-fill {
       height: 100%;
       width: 100%;
       background: linear-gradient(90deg, #ef4444, #f59e0b, #22c55e);
       transition: width 0.06s linear;
     }
+
     .stroop-prompt {
       text-align: center;
       font-size: 14px;
@@ -921,6 +1049,7 @@
       color: var(--muted);
       margin-bottom: 6px;
     }
+
     .stroop-word {
       text-align: center;
       font-size: 52px;
@@ -941,19 +1070,23 @@
       border: 2px solid #334155;
       touch-action: none;
     }
+
     .maze-wall {
       position: absolute;
       background: #ef4444;
       border-radius: 4px;
       transition: opacity 0.35s ease, background 0.15s ease;
     }
+
     .maze-wrap.stealth .maze-wall {
       opacity: 0.09;
     }
+
     .maze-wrap.flash .maze-wall {
       opacity: 1 !important;
       background: #ff2e2e !important;
     }
+
     .maze-zone {
       position: absolute;
       display: flex;
@@ -965,6 +1098,7 @@
       color: #fff;
       cursor: pointer;
     }
+
     .maze-decoy {
       position: absolute;
       font-size: 11px;
@@ -981,6 +1115,7 @@
       gap: 12px;
       margin: 18px 0 10px;
     }
+
     .spin-col {
       display: flex;
       flex-direction: column;
@@ -991,10 +1126,12 @@
       border-radius: 12px;
       padding: 14px 8px;
     }
+
     .spin-col.locked {
       background: var(--success-soft);
       border-color: #86efac;
     }
+
     .spin-digit {
       font-size: 44px;
       font-weight: 900;
@@ -1012,7 +1149,11 @@
       overflow: hidden;
       cursor: none;
     }
-    .mirror-arena * { cursor: none !important; }
+
+    .mirror-arena * {
+      cursor: none !important;
+    }
+
     .fake-cursor {
       position: absolute;
       width: 22px;
@@ -1022,8 +1163,9 @@
       transform: translate(-3px, -3px);
       font-size: 20px;
       line-height: 1;
-      filter: drop-shadow(0 2px 4px rgba(0,0,0,0.6));
+      filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.6));
     }
+
     .mirror-target {
       position: absolute;
       border-radius: 50%;
@@ -1053,8 +1195,17 @@
       justify-content: space-between;
       transition: background 0.15s ease, border-color 0.15s ease;
     }
-    .boss-arena.warn { background: #fefce8; border-color: #eab308; }
-    .boss-arena.red { background: #fef2f2; border-color: #dc2626; }
+
+    .boss-arena.warn {
+      background: #fefce8;
+      border-color: #eab308;
+    }
+
+    .boss-arena.red {
+      background: #fef2f2;
+      border-color: #dc2626;
+    }
+
     .boss-light {
       display: inline-flex;
       align-items: center;
@@ -1066,8 +1217,17 @@
       background: #dcfce7;
       color: #166534;
     }
-    .boss-arena.warn .boss-light { background: #fef08a; color: #854d0e; }
-    .boss-arena.red .boss-light { background: #dc2626; color: #fff; }
+
+    .boss-arena.warn .boss-light {
+      background: #fef08a;
+      color: #854d0e;
+    }
+
+    .boss-arena.red .boss-light {
+      background: #dc2626;
+      color: #fff;
+    }
+
     .boss-popup {
       position: absolute;
       inset: 48px 24px 16px;
@@ -1095,7 +1255,11 @@
       justify-content: space-between;
     }
 
-    .bsod-face { font-size: 42px; margin-bottom: 8px; }
+    .bsod-face {
+      font-size: 42px;
+      margin-bottom: 8px;
+    }
+
     .bsod-trace {
       background: rgba(0, 0, 0, 0.22);
       padding: 10px 12px;
@@ -1105,13 +1269,17 @@
       margin: 12px 0;
       color: #dbeafe;
     }
+
     .bsod-secret {
       color: #fde047;
       text-decoration: underline;
       cursor: pointer;
       font-weight: 700;
     }
-    .bsod-secret:hover { color: #fff; }
+
+    .bsod-secret:hover {
+      color: #fff;
+    }
 
     /* Victory Report Card */
     .report-grid {
@@ -1192,14 +1360,18 @@
       display: flex;
       align-items: center;
       gap: 12px;
-      box-shadow: 0 16px 36px rgba(0,0,0,0.3);
+      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.3);
       transform: translateY(120px);
       opacity: 0;
       transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.3s ease;
       z-index: 1200;
       pointer-events: none;
     }
-    .ach-toast.show { transform: translateY(0); opacity: 1; }
+
+    .ach-toast.show {
+      transform: translateY(0);
+      opacity: 1;
+    }
 
     .badges-modal {
       position: fixed;
@@ -1212,7 +1384,10 @@
       padding: 20px;
       z-index: 1100;
     }
-    .badges-modal.open { display: flex; }
+
+    .badges-modal.open {
+      display: flex;
+    }
 
     .badges-panel {
       background: #fff;
@@ -1223,7 +1398,7 @@
       max-height: 80vh;
       overflow-y: auto;
       padding: 20px 22px;
-      box-shadow: 0 24px 60px rgba(0,0,0,0.3);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.3);
     }
 
     .badges-grid {
@@ -1243,17 +1418,33 @@
       background: #f8fafc;
       opacity: 0.55;
     }
+
     .badge-item.unlocked {
       opacity: 1;
       background: #fefce8;
       border-color: #fde047;
     }
-    .badge-icon { font-size: 24px; flex-shrink: 0; }
-    .badge-title { font-size: 12.5px; font-weight: 800; }
-    .badge-desc { font-size: 11px; color: var(--muted); line-height: 1.3; }
+
+    .badge-icon {
+      font-size: 24px;
+      flex-shrink: 0;
+    }
+
+    .badge-title {
+      font-size: 12.5px;
+      font-weight: 800;
+    }
+
+    .badge-desc {
+      font-size: 11px;
+      color: var(--muted);
+      line-height: 1.3;
+    }
 
     /* Dynamic Cursed Themes (Progressive Escalation!) */
-    body { transition: background 0.6s ease; }
+    body {
+      transition: background 0.6s ease;
+    }
 
     body.theme-tense {
       background:
@@ -1268,8 +1459,14 @@
         radial-gradient(circle at 85% 80%, #831843 0%, transparent 45%),
         #1e1b4b;
     }
-    body.theme-unhinged .footer-note { color: #cbd5e1; }
-    body.theme-unhinged .card { box-shadow: 0 24px 60px rgba(0,0,0,0.45); }
+
+    body.theme-unhinged .footer-note {
+      color: #cbd5e1;
+    }
+
+    body.theme-unhinged .card {
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+    }
 
     body.theme-nightmare {
       background:
@@ -1277,11 +1474,15 @@
         radial-gradient(circle at 80% 85%, #450a0a 0%, transparent 50%),
         #09090b;
     }
+
     body.theme-nightmare .card {
       border-color: #7f1d1d;
-      box-shadow: 0 0 0 1px rgba(239,68,68,0.35), 0 24px 60px rgba(0,0,0,0.65);
+      box-shadow: 0 0 0 1px rgba(239, 68, 68, 0.35), 0 24px 60px rgba(0, 0, 0, 0.65);
     }
-    body.theme-nightmare .footer-note { color: #fca5a5; }
+
+    body.theme-nightmare .footer-note {
+      color: #fca5a5;
+    }
 
     body.theme-boss {
       background:
@@ -1289,19 +1490,38 @@
         radial-gradient(circle at 50% 90%, #991b1b 0%, transparent 55%),
         #020617;
     }
+
     body.theme-boss .card {
       border-color: #eab308;
-      box-shadow: 0 0 32px rgba(234,179,8,0.28), 0 24px 60px rgba(0,0,0,0.75);
+      box-shadow: 0 0 32px rgba(234, 179, 8, 0.28), 0 24px 60px rgba(0, 0, 0, 0.75);
     }
+
     body.theme-boss .stage-title {
       animation: bossGlitch 2.4s infinite;
     }
-    body.theme-boss .footer-note { color: #fde047; }
+
+    body.theme-boss .footer-note {
+      color: #fde047;
+    }
 
     @keyframes bossGlitch {
-      0%, 92%, 100% { transform: none; text-shadow: none; }
-      94% { transform: translate(-2px, 1px); text-shadow: 2px 0 #ef4444, -2px 0 #3b82f6; }
-      96% { transform: translate(2px, -1px); text-shadow: -2px 0 #ef4444, 2px 0 #22c55e; }
+
+      0%,
+      92%,
+      100% {
+        transform: none;
+        text-shadow: none;
+      }
+
+      94% {
+        transform: translate(-2px, 1px);
+        text-shadow: 2px 0 #ef4444, -2px 0 #3b82f6;
+      }
+
+      96% {
+        transform: translate(2px, -1px);
+        text-shadow: -2px 0 #ef4444, 2px 0 #22c55e;
+      }
     }
 
     /* Local Multiplayer Banner, Modal & Split-Screen 1v1 */
@@ -1354,7 +1574,10 @@
       padding: 18px;
       color: #fff;
     }
-    .split-overlay.open { display: flex; }
+
+    .split-overlay.open {
+      display: flex;
+    }
 
     .sp-topbar {
       display: flex;
@@ -1386,7 +1609,10 @@
       overflow: hidden;
       border: 3px solid #3b82f6;
     }
-    .sp-side.p2 { border-color: #ec4899; }
+
+    .sp-side.p2 {
+      border-color: #ec4899;
+    }
 
     .sp-head {
       position: absolute;
@@ -1418,14 +1644,23 @@
       background: #dcfce7;
       color: #166534;
     }
-    .sp-light.warn { background: #fef08a; color: #854d0e; }
-    .sp-light.red { background: #dc2626; color: #fff; }
+
+    .sp-light.warn {
+      background: #fef08a;
+      color: #854d0e;
+    }
+
+    .sp-light.red {
+      background: #dc2626;
+      color: #fff;
+    }
 
     .sp-msg {
       text-align: center;
       font-size: 22px;
       font-weight: 900;
     }
+
     .sp-sub {
       font-size: 13.5px;
       font-weight: 600;
@@ -1460,6 +1695,7 @@
       border-radius: 10px;
       margin-top: 12px;
     }
+
     .mp-tab {
       border: none;
       background: transparent;
@@ -1472,6 +1708,7 @@
       cursor: pointer;
       transition: all 0.15s ease;
     }
+
     .mp-tab.active {
       background: #fff;
       color: var(--primary);
@@ -1489,6 +1726,44 @@
       padding: 12px 14px;
       box-shadow: 0 14px 32px rgba(220, 38, 38, 0.4);
       z-index: 50;
+    }
+
+    /* Online Party Show: Wheel of Chaos & Live Modifiers */
+    .wheel-box {
+      margin: 18px auto 6px;
+      max-width: 360px;
+      padding: 20px 18px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, #1e1b4b, #312e81);
+      color: #fff;
+      border: 3px solid #6366f1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      box-shadow: 0 14px 32px rgba(49, 46, 129, 0.35);
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+    .wheel-box.landed {
+      border-color: #fde047;
+      transform: scale(1.05);
+      box-shadow: 0 0 28px rgba(250, 204, 21, 0.45);
+    }
+
+    .card.party-shaky {
+      animation: partyWobble 1.6s ease-in-out infinite;
+    }
+    @keyframes partyWobble {
+      0%, 100% { transform: rotate(-1.6deg) translateY(0px); }
+      50% { transform: rotate(1.6deg) translateY(-4px); }
+    }
+
+    .card.party-ghost .stage-body {
+      animation: partyGhost 2.2s ease-in-out infinite;
+    }
+    @keyframes partyGhost {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.22; }
     }
 
     /* Left-Side Speedrun Leaderboard + Username Sidebar */
@@ -1553,7 +1828,10 @@
       cursor: pointer;
       color: var(--primary);
     }
-    .sb-edit-btn:hover { background: #eff6ff; }
+
+    .sb-edit-btn:hover {
+      background: #eff6ff;
+    }
 
     .sb-user-form {
       display: none;
@@ -1588,12 +1866,24 @@
       border: 1px solid var(--border);
       font-size: 12px;
     }
+
     .lb-row.me {
       background: #eff6ff;
       border-color: #93c5fd;
     }
-    .lb-rank { width: 20px; text-align: center; font-weight: 900; flex-shrink: 0; }
-    .lb-info { flex: 1; min-width: 0; }
+
+    .lb-rank {
+      width: 20px;
+      text-align: center;
+      font-weight: 900;
+      flex-shrink: 0;
+    }
+
+    .lb-info {
+      flex: 1;
+      min-width: 0;
+    }
+
     .lb-name {
       font-weight: 800;
       white-space: nowrap;
@@ -1603,23 +1893,50 @@
       align-items: center;
       gap: 4px;
     }
-    .lb-sub { font-size: 10.5px; color: var(--muted); }
-    .lb-time { font-weight: 900; font-variant-numeric: tabular-nums; color: var(--primary); flex-shrink: 0; }
+
+    .lb-sub {
+      font-size: 10.5px;
+      color: var(--muted);
+    }
+
+    .lb-time {
+      font-weight: 900;
+      font-variant-numeric: tabular-nums;
+      color: var(--primary);
+      flex-shrink: 0;
+    }
+
     .lb-tag {
       font-size: 9px;
       font-weight: 800;
       padding: 1px 4px;
       border-radius: 4px;
     }
-    .lb-tag.bot { background: #e2e8f0; color: #475569; }
-    .lb-tag.hc { background: #fee2e2; color: #b91c1c; }
+
+    .lb-tag.bot {
+      background: #e2e8f0;
+      color: #475569;
+    }
+
+    .lb-tag.hc {
+      background: #fee2e2;
+      color: #b91c1c;
+    }
 
     @media (max-width: 960px) {
-      .app-layout { flex-direction: column-reverse; align-items: center; }
-      .sidebar { width: 100%; max-width: 680px; }
+      .app-layout {
+        flex-direction: column-reverse;
+        align-items: center;
+      }
+
+      .sidebar {
+        width: 100%;
+        max-width: 680px;
+      }
     }
   </style>
 </head>
+
 <body>
   <canvas id="confetti-canvas"></canvas>
 
@@ -1630,8 +1947,10 @@
         <button class="sb-edit-btn" id="sb-edit-user" type="button">Edit</button>
       </div>
       <div class="sb-user-form" id="sb-user-form">
-        <input type="text" class="pw-input" id="sb-user-input" maxlength="18" placeholder="Username..." style="margin:0; padding:6px 8px; font-size:12.5px; flex:1;" />
-        <button class="btn btn-primary" id="sb-user-save" type="button" style="padding:6px 10px; font-size:12px;">Save</button>
+        <input type="text" class="pw-input" id="sb-user-input" maxlength="18" placeholder="Username..."
+          style="margin:0; padding:6px 8px; font-size:12.5px; flex:1;" />
+        <button class="btn btn-primary" id="sb-user-save" type="button"
+          style="padding:6px 10px; font-size:12px;">Save</button>
       </div>
 
       <div class="lb-head">
@@ -1639,8 +1958,10 @@
         <span style="font-size:10.5px; color:var(--muted); font-weight:700;">50 Stages</span>
       </div>
       <div class="mp-tabs" style="margin-top:0;">
-        <button class="mp-tab active" id="lb-tab-all" type="button" style="padding:5px 8px; font-size:11.5px;">🏆 All</button>
-        <button class="mp-tab" id="lb-tab-hc" type="button" style="padding:5px 8px; font-size:11.5px;">💀 Hardcore</button>
+        <button class="mp-tab active" id="lb-tab-all" type="button" style="padding:5px 8px; font-size:11.5px;">🏆
+          All</button>
+        <button class="mp-tab" id="lb-tab-hc" type="button" style="padding:5px 8px; font-size:11.5px;">💀
+          Hardcore</button>
       </div>
       <div class="lb-list" id="lb-list"></div>
     </aside>
@@ -1654,8 +1975,10 @@
           <div class="pill">Split: <strong id="hud-split">0.0s</strong></div>
         </div>
         <div class="hud-group">
-          <button class="pill mute-btn" id="mp-btn" type="button" title="Local & Online Multiplayer">👥 Multiplayer</button>
-          <button class="pill mute-btn" id="hardcore-btn" type="button" title="No level skips! Official speedrun mode">💀 Hardcore: OFF</button>
+          <button class="pill mute-btn" id="mp-btn" type="button" title="Local & Online Multiplayer">👥
+            Multiplayer</button>
+          <button class="pill mute-btn" id="hardcore-btn" type="button"
+            title="No level skips! Official speedrun mode">💀 Hardcore: OFF</button>
           <button class="pill mute-btn" id="badges-btn" type="button">🏆 Badges: 0/24</button>
           <select class="level-select" id="level-select" title="Jump to any stage (1–50)"></select>
           <button class="pill mute-btn" id="mute-btn" type="button">🔊 Sound: ON</button>
@@ -1663,36 +1986,38 @@
       </div>
 
       <main class="card" id="game-card">
-    <header class="card-header">
-      <div class="progress-meta">
-        <span class="brand"><span class="brand-dot"></span> EasyOnboard™ <span class="tier-badge" id="tier-badge">Warm-Up</span></span>
-        <span id="progress-label">Step 1 of 4 • 14%</span>
-      </div>
-      <div class="progress-track">
-        <div class="progress-fill" id="progress-fill"></div>
-      </div>
-    </header>
+        <header class="card-header">
+          <div class="progress-meta">
+            <span class="brand"><span class="brand-dot"></span> EasyOnboard™ <span class="tier-badge"
+                id="tier-badge">Warm-Up</span></span>
+            <span id="progress-label">Step 1 of 4 • 14%</span>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill" id="progress-fill"></div>
+          </div>
+        </header>
 
         <div class="mp-banner" id="mp-banner"></div>
         <div class="hc-hearts-bar" id="hc-hearts-bar"></div>
         <section class="stage-body" id="stage-root"></section>
 
-    <footer class="milo-bar">
-      <div class="milo-avatar" id="milo-face" aria-hidden="true">🙂</div>
-      <div class="milo-content">
-        <div class="milo-name">Milo • UX Assistant</div>
-        <div class="milo-text" id="milo-text">Welcome! This will only take 30 seconds. Probably.</div>
-      </div>
-      <button class="hint-btn" id="hint-btn" type="button">Need a hint?</button>
-    </footer>
-  </main>
+        <footer class="milo-bar">
+          <div class="milo-avatar" id="milo-face" aria-hidden="true">🙂</div>
+          <div class="milo-content">
+            <div class="milo-name">Milo • UX Assistant</div>
+            <div class="milo-text" id="milo-text">Welcome! This will only take 30 seconds. Probably.</div>
+          </div>
+          <button class="hint-btn" id="hint-btn" type="button">Need a hint?</button>
+        </footer>
+      </main>
 
-  <div class="footer-note">
-    Powered by 100% Intentional Design™ • 50 Stages of Pure Pain.
-    <span style="margin-left:8px;">
-      <a href="#" id="jump-new-btn" style="color:var(--primary); font-weight:600; text-decoration:none;">Skip to New Levels (20–50) →</a>
-    </span>
-  </div>
+      <div class="footer-note">
+        Powered by 100% Intentional Design™ • 50 Stages of Pure Pain.
+        <span style="margin-left:8px;">
+          <a href="#" id="jump-new-btn" style="color:var(--primary); font-weight:600; text-decoration:none;">Skip to New
+            Levels (20–50) →</a>
+        </span>
+      </div>
     </div>
   </div>
 
@@ -1723,7 +2048,8 @@
       <div id="mp-pane-local">
         <div class="mp-section">
           <div style="font-weight:800; font-size:15px;">🏁 Pass-and-Play Hot-Seat (2–4 Players)</div>
-          <div style="font-size:12px; color:var(--muted); margin-top:2px;">Everyone plays the same stages. +3s penalty per User Error!</div>
+          <div style="font-size:12px; color:var(--muted); margin-top:2px;">Everyone plays the same stages. +3s penalty
+            per User Error!</div>
           <div class="mp-row">
             <select class="level-select" id="hs-pcount" style="border-radius:8px; padding:7px;">
               <option value="2">2 Players</option>
@@ -1736,32 +2062,42 @@
               <option value="15">15 Stages (Marathon)</option>
             </select>
           </div>
-          <select class="level-select" id="hs-pool" style="width:100%; border-radius:8px; padding:7px; margin-bottom:8px;">
+          <select class="level-select" id="hs-pool"
+            style="width:100%; border-radius:8px; padding:7px; margin-bottom:8px;">
             <option value="mix">Random Mix (All 49 Stages)</option>
             <option value="classic">Warm-Up & Classic (Stages 1–14)</option>
             <option value="nightmare">Unhinged & Nightmare Only (Stages 30–49)</option>
           </select>
           <div class="mp-row" id="hs-names"></div>
-          <button class="btn btn-primary" id="hs-start-btn" style="width:100%; margin-top:4px;">Start Hot-Seat →</button>
+          <button class="btn btn-primary" id="hs-start-btn" style="width:100%; margin-top:4px;">Start Hot-Seat
+            →</button>
         </div>
 
         <div class="mp-section">
           <div style="font-weight:800; font-size:15px;">⚔️ Split-Screen 1v1 (Keyboard Duel)</div>
-          <div style="font-size:12px; color:var(--muted); margin-top:2px;">Best of 5 simultaneous duels! P1: <strong>WASD + Space</strong> • P2: <strong>Arrows + Enter</strong>.</div>
+          <div style="font-size:12px; color:var(--muted); margin-top:2px;">Best of 5 simultaneous duels! P1:
+            <strong>WASD + Space</strong> • P2: <strong>Arrows + Enter</strong>.</div>
           <div class="mp-row">
-            <input type="text" class="pw-input" id="sp-n1" value="Player 1" style="margin:0; padding:8px 10px; font-size:13px;" />
-            <input type="text" class="pw-input" id="sp-n2" value="Player 2" style="margin:0; padding:8px 10px; font-size:13px;" />
+            <input type="text" class="pw-input" id="sp-n1" value="Player 1"
+              style="margin:0; padding:8px 10px; font-size:13px;" />
+            <input type="text" class="pw-input" id="sp-n2" value="Player 2"
+              style="margin:0; padding:8px 10px; font-size:13px;" />
           </div>
-          <button class="btn btn-success" id="sp-start-btn" style="width:100%; margin-top:4px;">Start Split-Screen 1v1 ⚔️</button>
+          <button class="btn btn-success" id="sp-start-btn" style="width:100%; margin-top:4px;">Start Split-Screen 1v1
+            ⚔️</button>
         </div>
       </div>
 
       <div id="mp-pane-online" style="display:none;">
         <div class="mp-section" id="on-setup">
           <div style="font-weight:800; font-size:15px;">🌐 Play Online with Friends</div>
-          <div style="font-size:12px; color:var(--muted); margin-top:2px;">Create a 4-letter Room Code to play <strong>Online Split-Screen 1v1</strong> or <strong>Online Race</strong>!</div>
-          <input type="text" class="pw-input" id="on-name" value="Player" placeholder="Your nickname" style="margin:10px 0 8px; padding:8px 10px; font-size:13.5px;" />
-          <select class="level-select" id="on-mode" style="width:100%; border-radius:8px; padding:7px; margin-bottom:8px;">
+          <div style="font-size:12px; color:var(--muted); margin-top:2px;">Create a 4-letter Room Code to play
+            <strong>Online Split-Screen 1v1</strong> or <strong>Online Race</strong>!</div>
+          <input type="text" class="pw-input" id="on-name" value="Player" placeholder="Your nickname"
+            style="margin:10px 0 8px; padding:8px 10px; font-size:13.5px;" />
+          <select class="level-select" id="on-mode"
+            style="width:100%; border-radius:8px; padding:7px; margin-bottom:8px;">
+            <option value="party">🎉 Online Party Show (Wheel of Chaos + Awards)</option>
             <option value="split">⚔️ Online Split-Screen 1v1 (Live Side-by-Side Duel)</option>
             <option value="race">🏁 Online Race + Live Sabotage (2–6 Players)</option>
           </select>
@@ -1777,9 +2113,11 @@
               <option value="nightmare">Nightmare (30–49)</option>
             </select>
           </div>
-          <button class="btn btn-primary" id="on-host-btn" style="width:100%; margin-bottom:10px;">Create Room (Host)</button>
+          <button class="btn btn-primary" id="on-host-btn" style="width:100%; margin-bottom:10px;">Create Room
+            (Host)</button>
           <div style="display:flex; gap:8px;">
-            <input type="text" class="pw-input" id="on-join-code" placeholder="4-letter code (e.g. K7P2)" maxlength="4" style="margin:0; padding:8px 10px; font-size:13.5px; text-transform:uppercase; flex:1;" />
+            <input type="text" class="pw-input" id="on-join-code" placeholder="4-letter code (e.g. K7P2)" maxlength="4"
+              style="margin:0; padding:8px 10px; font-size:13.5px; text-transform:uppercase; flex:1;" />
             <button class="btn btn-success" id="on-join-btn" style="padding:8px 16px;">Join</button>
           </div>
           <div id="on-status" style="font-size:12px; margin-top:8px; min-height:16px;"></div>
@@ -1788,15 +2126,21 @@
         <div class="mp-section" id="on-lobby" style="display:none;">
           <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
             <div>
-              <div style="font-size:11px; text-transform:uppercase; color:var(--muted); font-weight:700;">Room Code</div>
-              <div style="font-size:28px; font-weight:900; letter-spacing:0.14em; color:var(--primary);" id="on-room-code">----</div>
+              <div style="font-size:11px; text-transform:uppercase; color:var(--muted); font-weight:700;">Room Code
+              </div>
+              <div style="font-size:28px; font-weight:900; letter-spacing:0.14em; color:var(--primary);"
+                id="on-room-code">----</div>
             </div>
-            <button class="btn btn-secondary" id="on-copy-code" style="padding:7px 12px; font-size:12px;">📋 Copy Code</button>
+            <button class="btn btn-secondary" id="on-copy-code" style="padding:7px 12px; font-size:12px;">📋 Copy
+              Code</button>
           </div>
           <div style="display:flex; flex-direction:column; gap:6px; margin-bottom:12px;" id="on-plist"></div>
-          <div id="on-wait-msg" style="font-size:12.5px; color:var(--muted); text-align:center; margin-bottom:10px; display:none;">Waiting for host to start...</div>
+          <div id="on-wait-msg"
+            style="font-size:12.5px; color:var(--muted); text-align:center; margin-bottom:10px; display:none;">Waiting
+            for host to start...</div>
           <div class="btn-row">
-            <button class="btn btn-secondary" id="on-cancel-lobby" style="padding:8px 14px; font-size:12.5px;">Leave</button>
+            <button class="btn btn-secondary" id="on-cancel-lobby"
+              style="padding:8px 14px; font-size:12.5px;">Leave</button>
             <button class="btn btn-primary" id="on-start-race" style="flex:1;">Start Online Match →</button>
           </div>
         </div>
@@ -1807,7 +2151,8 @@
   <div class="split-overlay" id="split-overlay">
     <div class="sp-topbar">
       <div style="font-size:18px; font-weight:900;" id="sp-title">Split-Screen 1v1</div>
-      <div style="font-size:16px; font-weight:800; background:#1e293b; padding:6px 14px; border-radius:999px;" id="sp-score">P1 0 — 0 P2</div>
+      <div style="font-size:16px; font-weight:800; background:#1e293b; padding:6px 14px; border-radius:999px;"
+        id="sp-score">P1 0 — 0 P2</div>
       <button class="btn btn-secondary" id="sp-exit" style="padding:7px 14px; font-size:12.5px;">Exit Match</button>
     </div>
     <div class="sp-grid">
@@ -1817,10 +2162,11 @@
   </div>
 
   <script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
-  <script src="levels-extra.js?v=8"></script>
-  <script src="meta-juice.js?v=8"></script>
-  <script src="multiplayer-local.js?v=8"></script>
-  <script src="multiplayer-online.js?v=8"></script>
+  <script src="levels-extra.js?v=9"></script>
+  <script src="meta-juice.js?v=9"></script>
+  <script src="multiplayer-local.js?v=9"></script>
+  <script src="party-online.js?v=9"></script>
+  <script src="multiplayer-online.js?v=9"></script>
   <script>
     // =========================================================
     // Web Audio Synthesizer (Zero external assets required)
@@ -1990,6 +2336,7 @@
       if (window.MetaJuice) window.MetaJuice.onError(state.errors);
       if (window.LocalMP) window.LocalMP.onHotSeatError();
       if (window.OnlineMP) window.OnlineMP.onOnlineError();
+      if (window.OnlineParty) window.OnlineParty.onPartyError();
     }
 
     function formatTime(ms) {
@@ -2049,6 +2396,9 @@
         return;
       }
       if (window.OnlineMP && window.OnlineMP.onOnlineStageCleared()) {
+        return;
+      }
+      if (window.OnlineParty && window.OnlineParty.onPartyStageCleared()) {
         return;
       }
       state.stage += 1;
@@ -4218,4 +4568,5 @@
     renderStage();
   </script>
 </body>
+
 </html>
